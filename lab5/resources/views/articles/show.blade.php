@@ -1,0 +1,18 @@
+@extends('layouts.main')
+
+@section('title', $article->name)
+
+@section('content')
+    <h1>{{ $article->name }}</h1>
+    <p><em>{{ $article->date }}</em></p>
+
+    <img src="{{ asset('images/' . $article->full_image) }}" alt="{{ $article->name }}" style="max-width: 500px;">
+
+    <h2>Краткое описание</h2>
+    <p>{{ $article->shortDesc }}</p>
+
+    <h2>Полное описание</h2>
+    <p>{{ $article->desc }}</p>
+
+    <a href="{{ route('articles.index') }}">&larr; Назад к списку новостей</a>
+@endsection
