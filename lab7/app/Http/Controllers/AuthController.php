@@ -1,0 +1,104 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\User;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
+
+class AuthController extends Controller
+{
+    /**
+     * Отправляет страницу регистрации
+     */
+    public function create()
+    {
+        return view('auth.signin');
+    }
+
+    /**
+     * Валидация данных формы и сохранение нового пользователя в БД.
+     * После регистрации — redirect на форму авторизации.
+     */
+    public function registration(Request $request)
+    {
+        $validated = $request->validate([
+            'name'     => 'required|string|min:2|max:255',
+            'email'    => 'required|email|unique:users,email',
+            'password' => 'required|string|min:6',
+        ], [
+            'name.required'     => 'Поле "Имя" обязательно для заполнения',
+            'name.min'          => 'Поле "Имя" должно содержать минимум 2 символа',
+            'email.required'    => 'Поле "Email" обязательно для заполнения',
+            'email.email'       => 'Введите корректный email',
+            'email.unique'      => 'Пользователь с таким email уже зарегистрирован',
+            'password.required' => 'Поле "Пароль" обязательно для заполнения',
+            'password.min'      => 'Пароль должен содержать минимум 6 символов',
+        ]);
+
+        User::create([
+            'name'     => $validated['name'],
+            'email'    => $validated['email'],
+            'password' => $validated['password'],
+        ]);
+
+        return redirect()->route('login')->with('success', 'Регистрация прошла успешно, войдите в систему');
+    }
+
+    /**
+     * Отправляет страницу авторизации
+     */
+    public function loginForm()
+    {
+        return view('auth.login');
+    }
+
+    /**
+     * Аутентификация пользователя с присвоением токена аутентификации.
+     */
+    public function login(Request $request)
+    {
+        $credentials = $request->validate([
+            'email'    => 'required|email',
+            'password' => 'required|string',
+        ], [
+            'email.required'    => 'Поле "Email" обязательно для заполнения',
+            'email.email'       => 'Введите корректный email',
+            'password.required' => 'Поле "Пароль" обязательно для заполнения',
+        ]);
+
+        $user = User::where('email', $credentials['email'])->first();
+
+        if (!$user || !Hash::check($credentials['password'], $user->password)) {
+            return back()->withErrors(['email' => 'Неверный email или пароль'])->onlyInput('email');
+        }
+
+        // Аутентификация пользователя + присвоение токена аутентификации
+        Auth::login($user);
+        $token = $user->createToken('auth_token')->plainTextToken;
+        $request->session()->put('auth_token', $token);
+
+        return redirect()->route('articles.index');
+    }
+
+    /**
+     * Выход: удаление токена аутентификации, аннулирование сессии
+     * и обновление токена csrf. Redirect на главную страницу.
+     */
+    public function logout(Request $request)
+    {
+        // Удаляем токен аутентификации, выданный при входе.
+        // (при сессионной аутентификации currentAccessToken() — TransientToken, у него нет delete())
+        $request->user()->tokens()->where('name', 'auth_token')->delete();
+
+        // Auth::logout() на дефолтном guard (после auth:sanctum это RequestGuard sanctum,
+        // у которого нет logout) — выходим явно через web guard
+        Auth::guard('web')->logout();
+
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
+
+        return redirect()->route('home');
+    }
+}
