@@ -1,0 +1,46 @@
+@extends('layouts.main')
+
+@section('title', 'Новости')
+
+@section('content')
+    <h1>Список новостей</h1>
+
+    <a class="btn" href="{{ route('articles.create') }}">Создать новость</a>
+
+    <table class="articles-table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Дата</th>
+                <th>Изображение</th>
+                <th>Заголовок</th>
+                <th>Краткое описание</th>
+                <th>Действия</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach($articles as $article)
+                <tr>
+                    <td>{{ $article->id }}</td>
+                    <td>{{ $article->date }}</td>
+                    <td>
+                        <img src="{{ asset('images/' . $article->preview_image) }}" alt="{{ $article->name }}" width="150">
+                    </td>
+                    <td><a href="{{ route('articles.show', $article->id) }}">{{ $article->name }}</a></td>
+                    <td>{{ $article->shortDesc }}</td>
+                    <td>
+                        <a href="{{ route('articles.edit', $article->id) }}">Редактировать</a>
+                        <form action="{{ route('articles.destroy', $article->id) }}" method="POST" style="margin-top: 5px;">
+                            @csrf
+                            @method('DELETE')
+                            <button type="submit" class="btn-danger" onclick="return confirm('Удалить новость?')">Удалить</button>
+                        </form>
+                    </td>
+                </tr>
+            @endforeach
+        </tbody>
+    </table>
+
+    {{-- Пагинация --}}
+    {{ $articles->links() }}
+@endsection
