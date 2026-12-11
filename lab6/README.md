@@ -10,9 +10,9 @@ Blade. Route. Controller. Request. Validate. CSRF. Auth. Sanctum.
 - **Авторизация** (`GET/POST /login`): `AuthController::login()` проверяет
   email/пароль (`Hash::check`), выполняет `Auth::login()` и **присваивает токен
   аутентификации** — `$user->createToken('auth_token')`. Токен сохраняется в
-  сессии.
+  сессии. После входа открывается главная страница.
 - **Выход** (`POST /logout`): удаление токена аутентификации
-  (`tokens()->where('name', 'auth_token')->delete()`), **аннулирование сессии**
+  текущей сессии, **аннулирование сессии**
   (`$request->session()->invalidate()`) и **обновление токена csrf**
   (`$request->session()->regenerateToken()`), redirect на главную.
 - **Защита от неавторизованных**: create/store/edit/update/destroy новостей и
@@ -32,6 +32,6 @@ php artisan serve
 
 1. Не входя, открыть `/articles/create` — редирект на `/login`.
 2. Зарегистрироваться на `/signin` — редирект на форму входа.
-3. Войти — попадёте на `/articles`; в таблице `personal_access_tokens`
+3. Войти — попадёте на главную; в таблице `personal_access_tokens`
    появилась запись с токеном.
 4. Нажать «Выход» — токен удалён, сессия аннулирована.

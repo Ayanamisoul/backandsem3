@@ -17,9 +17,7 @@
 
         created() {
             // Слушатель Laravel Echo: канал вещания 'test', событие NewArticleEvent
-            window.Echo.channel('test').listen('NewArticleEvent', (payload) => {
-                console.log(payload);
-
+            window.Echo?.channel('test').listen('NewArticleEvent', (payload) => {
                 this.article = payload.article;
             });
         },

@@ -18,15 +18,14 @@ Event. ShouldBroadcast. Pusher. Laravel Echo. Vue. Vite.
   — из личного кабинета pusher.com.
 - **Клиент**: `npm install --save-dev laravel-echo pusher-js`,
   `npm install vue @vitejs/plugin-vue`, vue-плагин в `vite.config.js`.
-  В `resources/js/echo.js` создан `window.Echo` (broadcaster pusher,
-  ключ и кластер из `VITE_PUSHER_*`).
+  В `resources/js/echo.js` клиент Echo подключается, когда задан ключ Pusher.
 - **Vue-компонент** `resources/js/components/App.vue`: слушатель
-  `window.Echo.channel('test').listen('NewArticleEvent', ...)`, полученные
+  `window.Echo?.channel('test').listen('NewArticleEvent', ...)`, полученные
   данные (`payload.article`) выводятся всплывающим баннером «Добавлена новая
   статья {name}» со ссылкой на страницу новости. Компонент монтируется в
   `<div id="app"></div>` (layout, `app.js` — `createApp(App).mount('#app')`),
   в `<head>` layout подключён `@vite([...])`.
-- **Сборка**: `npm run build` (или `npm run watch` в дополнительном терминале).
+- **Сборка**: `npm run build` (или `npm run dev` в дополнительном терминале).
 - **Очередь**: событие `ShouldBroadcast` уходит через очередь (ЛР10), нужен
   работающий `php artisan queue:work`.
 
@@ -36,12 +35,12 @@ Event. ShouldBroadcast. Pusher. Laravel Echo. Vue. Vite.
 composer install && cp .env.example .env
 php artisan key:generate && touch database/database.sqlite
 php artisan migrate --seed
-npm install && npm run build
+npm ci && npm run build
 php artisan serve          # терминал 1
 php artisan queue:work     # терминал 2
 ```
 
-1. Вписать в `.env` свои ключи Pusher (кластер `eu`), пересобрать `npm run build`.
+1. Установить `BROADCAST_CONNECTION=pusher`, заполнить ключи Pusher в `.env` (кластер `eu`) и выполнить `npm run build`.
 2. Открыть сайт в двух окнах: в одном — список новостей (любой пользователь
    на сайте), во втором — войти модератором и создать статью.
 3. В первом окне появится всплывающее уведомление «Добавлена новая статья»

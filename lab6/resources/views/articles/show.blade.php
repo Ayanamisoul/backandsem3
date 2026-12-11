@@ -6,7 +6,9 @@
     <h1>{{ $article->name }}</h1>
     <p><em>{{ $article->date }}</em></p>
 
-    <img src="{{ asset('images/' . $article->full_image) }}" alt="{{ $article->name }}" style="max-width: 500px;">
+    @if ($article->full_image)
+        <img src="{{ asset('images/' . $article->full_image) }}" alt="{{ $article->name }}" style="max-width: 500px;">
+    @endif
 
     <h2>Краткое описание</h2>
     <p>{{ $article->shortDesc }}</p>

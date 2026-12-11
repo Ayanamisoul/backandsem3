@@ -9,8 +9,7 @@ Migration. Controller. Queue. Job.
 - **Драйвер очереди**: `QUEUE_CONNECTION=database` в `.env` / `.env.example`.
 - **Задание**: `php artisan make:job VeryLongJob` — в `handle()` перенесена
   отправка письма о новой статье (`Mail::to(...)->send(new NewArticleMail(...))`
-  из ЛР8). Модель статьи передаётся в конструктор, трейты `Queueable`,
-  `SerializesModels` (модель из БД догружается при выполнении).
+  из ЛР8). Трейт `Queueable` сериализует модель, поэтому задание получает статью из БД при выполнении.
 - **Контроллер**: в `ArticleController::store()` после сохранения статьи —
   `VeryLongJob::dispatch($article)` вместо прямого `Mail::send()`.
 - **Воркер**: `php artisan queue:work`.

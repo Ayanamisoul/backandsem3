@@ -36,12 +36,12 @@ class ArticleController extends Controller
         $this->authorize('create', Article::class);
 
         $validated = $request->validate([
-            'name'          => 'required|min:2|max:255',
+            'name'          => 'required|string|min:2|max:255',
             'date'          => 'required|date',
-            'preview_image' => 'nullable|max:255',
-            'full_image'    => 'nullable|max:255',
-            'shortDesc'     => 'required|max:200',
-            'desc'          => 'required',
+            'preview_image' => 'nullable|string|max:255',
+            'full_image'    => 'nullable|string|max:255',
+            'shortDesc'     => 'required|string|max:200',
+            'desc'          => 'required|string',
         ], [
             'name.required'      => 'Поле "Заголовок" обязательно для заполнения',
             'name.min'           => 'Поле "Заголовок" должно содержать минимум 2 символа',
@@ -84,12 +84,12 @@ class ArticleController extends Controller
         $this->authorize('update', $article);
 
         $validated = $request->validate([
-            'name'          => 'required|min:2|max:255',
+            'name'          => 'required|string|min:2|max:255',
             'date'          => 'required|date',
-            'preview_image' => 'nullable|max:255',
-            'full_image'    => 'nullable|max:255',
-            'shortDesc'     => 'required|max:200',
-            'desc'          => 'required',
+            'preview_image' => 'nullable|string|max:255',
+            'full_image'    => 'nullable|string|max:255',
+            'shortDesc'     => 'required|string|max:200',
+            'desc'          => 'required|string',
         ], [
             'name.required'      => 'Поле "Заголовок" обязательно для заполнения',
             'name.min'           => 'Поле "Заголовок" должно содержать минимум 2 символа',

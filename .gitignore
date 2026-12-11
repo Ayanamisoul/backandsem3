@@ -5,6 +5,7 @@ vendor/
 # Environment
 .env
 .env.*
+!.env.example
 
 # IDE
 .idea/
@@ -23,4 +24,3 @@ Thumbs.db
 
 # Composer
 composer.phar
-composer.lock

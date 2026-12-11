@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Article;
+use App\Models\User;
 use App\Mail\NewArticleMail;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Mail;
@@ -37,12 +38,12 @@ class ArticleController extends Controller
         $this->authorize('create', Article::class);
 
         $validated = $request->validate([
-            'name'          => 'required|min:2|max:255',
+            'name'          => 'required|string|min:2|max:255',
             'date'          => 'required|date',
-            'preview_image' => 'nullable|max:255',
-            'full_image'    => 'nullable|max:255',
-            'shortDesc'     => 'required|max:200',
-            'desc'          => 'required',
+            'preview_image' => 'nullable|string|max:255',
+            'full_image'    => 'nullable|string|max:255',
+            'shortDesc'     => 'required|string|max:200',
+            'desc'          => 'required|string',
         ], [
             'name.required'      => 'Поле "Заголовок" обязательно для заполнения',
             'name.min'           => 'Поле "Заголовок" должно содержать минимум 2 символа',
@@ -54,7 +55,9 @@ class ArticleController extends Controller
         $article = Article::create($validated);
 
         // Отправка письма модератору после сохранения новой статьи в БД
-        Mail::to(env('MAIL_FROM_ADDRESS'))->send(new NewArticleMail($article));
+        foreach (User::whereRelation('role', 'name', 'moderator')->pluck('email') as $email) {
+            Mail::to($email)->send(new NewArticleMail($article));
+        }
 
         return redirect()->route('articles.index');
     }
@@ -85,12 +88,12 @@ class ArticleController extends Controller
         $this->authorize('update', $article);
 
         $validated = $request->validate([
-            'name'          => 'required|min:2|max:255',
+            'name'          => 'required|string|min:2|max:255',
             'date'          => 'required|date',
-            'preview_image' => 'nullable|max:255',
-            'full_image'    => 'nullable|max:255',
-            'shortDesc'     => 'required|max:200',
-            'desc'          => 'required',
+            'preview_image' => 'nullable|string|max:255',
+            'full_image'    => 'nullable|string|max:255',
+            'shortDesc'     => 'required|string|max:200',
+            'desc'          => 'required|string',
         ], [
             'name.required'      => 'Поле "Заголовок" обязательно для заполнения',
             'name.min'           => 'Поле "Заголовок" должно содержать минимум 2 символа',

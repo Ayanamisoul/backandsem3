@@ -24,7 +24,9 @@
                     <td>{{ $article->id }}</td>
                     <td>{{ $article->date }}</td>
                     <td>
-                        <img src="{{ asset('images/' . $article->preview_image) }}" alt="{{ $article->name }}" width="150">
+                        @if ($article->preview_image)
+                            <img src="{{ asset('images/' . $article->preview_image) }}" alt="{{ $article->name }}" width="150">
+                        @endif
                     </td>
                     <td><a href="{{ route('articles.show', $article->id) }}">{{ $article->name }}</a></td>
                     <td>{{ $article->shortDesc }}</td>

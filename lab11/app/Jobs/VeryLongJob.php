@@ -3,33 +3,26 @@
 namespace App\Jobs;
 
 use App\Mail\NewArticleMail;
+use App\Models\Article;
+use App\Models\User;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
-use Illuminate\Queue\SerializesModels;
 use Illuminate\Support\Facades\Mail;
 
 class VeryLongJob implements ShouldQueue
 {
-    use Queueable, SerializesModels;
+    use Queueable;
 
-    /**
-     * Количество попыток выполнения задания
-     */
     public int $tries = 3;
 
-    /**
-     * Create a new job instance.
-     */
-    public function __construct(public $article)
-    {
-        //
-    }
+    public bool $deleteWhenMissingModels = true;
 
-    /**
-     * Отправка письма о добавлении новой статьи (перенесено из контроллера).
-     */
+    public function __construct(public Article $article) {}
+
     public function handle(): void
     {
-        Mail::to(env('MAIL_FROM_ADDRESS'))->send(new NewArticleMail($this->article));
+        foreach (User::whereRelation('role', 'name', 'moderator')->pluck('email') as $email) {
+            Mail::to($email)->send(new NewArticleMail($this->article));
+        }
     }
 }

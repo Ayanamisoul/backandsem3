@@ -6,7 +6,7 @@ Model. Migration. Seeder. Eloquent. Blade. Controller. Policies. Gate.
 
 - **Роли**: таблица `roles` (модератор, читатель), у пользователей поле
   `role_id` (миграция `add_role_id_to_users_table`). Связи:
-  `User::role()` (belongsTo), `Role::users()` (hasMany).
+  `User::role()` (belongsTo), `Role::users()` (hasMany). При регистрации назначается роль читателя.
 - **Seeder'ы**: `RoleSeeder` заполняет таблицу ролей; `DatabaseSeeder`
   сохраняет модератора (`moderator@example.com` / `password`), читателей
   (`reader@example.com` / `password`) и новости с комментариями.

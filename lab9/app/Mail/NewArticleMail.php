@@ -3,52 +3,15 @@
 namespace App\Mail;
 
 use App\Models\Article;
-use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Mail\Mailable;
-use Illuminate\Mail\Mailables\Content;
-use Illuminate\Mail\Mailables\Envelope;
-use Illuminate\Queue\SerializesModels;
 
 class NewArticleMail extends Mailable
 {
-    use Queueable, SerializesModels;
+    public function __construct(public Article $article) {}
 
-    /**
-     * Статья, о которой отправляется уведомление
-     */
-    public function __construct(public Article $article)
+    public function build(): self
     {
-        //
-    }
-
-    /**
-     * Get the message envelope.
-     */
-    public function envelope(): Envelope
-    {
-        return new Envelope(
-            subject: 'Новая статья: ' . $this->article->name,
-        );
-    }
-
-    /**
-     * Get the message content definition.
-     */
-    public function content(): Content
-    {
-        return new Content(
-            view: 'mail.new-article',
-        );
-    }
-
-    /**
-     * Get the attachments for the message.
-     *
-     * @return array<int, \Illuminate\Mail\Mailables\Attachment>
-     */
-    public function attachments(): array
-    {
-        return [];
+        return $this->subject('Новая статья: '.$this->article->name)
+            ->view('mail.new-article');
     }
 }

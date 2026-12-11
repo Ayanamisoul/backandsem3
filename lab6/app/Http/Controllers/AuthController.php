@@ -6,6 +6,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Laravel\Sanctum\PersonalAccessToken;
 
 class AuthController extends Controller
 {
@@ -78,8 +79,9 @@ class AuthController extends Controller
         Auth::login($user);
         $token = $user->createToken('auth_token')->plainTextToken;
         $request->session()->put('auth_token', $token);
+        $request->session()->regenerateToken();
 
-        return redirect()->route('articles.index');
+        return redirect()->route('home');
     }
 
     /**
@@ -88,12 +90,16 @@ class AuthController extends Controller
      */
     public function logout(Request $request)
     {
-        // Удаляем токен аутентификации, выданный при входе.
-        // (при сессионной аутентификации currentAccessToken() — TransientToken, у него нет delete())
-        $request->user()->tokens()->where('name', 'auth_token')->delete();
+        $user = $request->user();
+        $sessionToken = $request->session()->get('auth_token');
+        $token = $sessionToken
+            ? PersonalAccessToken::findToken($sessionToken)
+            : $user->currentAccessToken();
 
-        // Auth::logout() на дефолтном guard (после auth:sanctum это RequestGuard sanctum,
-        // у которого нет logout) — выходим явно через web guard
+        if ($token instanceof PersonalAccessToken) {
+            $user->tokens()->whereKey($token->getKey())->delete();
+        }
+
         Auth::guard('web')->logout();
 
         $request->session()->invalidate();
