@@ -15,6 +15,7 @@ class ArticleController extends Controller
     /**
      * Список новостей из БД с пагинацией
      */
+    // Метод вызывается при открытии списка /articles и передаёт результат выборки в Blade.
     public function index(Request $request)
     {
         $articles = $this->cache->page($request);

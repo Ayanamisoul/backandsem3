@@ -1,5 +1,6 @@
 @extends('layouts.main')
 
+{{-- Заголовок вкладки берётся из названия той статьи, которую передал контроллер. --}}
 @section('title', $article->name)
 
 @section('content')

@@ -3,6 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {{-- Каждая страница может задать собственный заголовок вкладки через секцию title. --}}
     <title>@yield('title', 'Мой сайт')</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }

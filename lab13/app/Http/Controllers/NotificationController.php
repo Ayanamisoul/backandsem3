@@ -13,6 +13,7 @@ class NotificationController extends Controller
         // Ищем уведомление среди записей вошедшего пользователя, поэтому чужой ID не откроет запись.
         $notification = $request->user()->notifications()->findOrFail($notification);
         $article = Article::find($notification->data['article_id']);
+        // Сохраняем read_at до перехода, чтобы счётчик непрочитанных сразу уменьшился.
         $notification->markAsRead();
 
         if ($article === null) {

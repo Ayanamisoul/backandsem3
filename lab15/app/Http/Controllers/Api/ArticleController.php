@@ -47,6 +47,7 @@ class ArticleController extends Controller
         $article->delete();
         $this->cache->flush();
 
+        // При успешном удалении отдаём статус 204 с пустым телом ответа.
         return response()->noContent();
     }
 }

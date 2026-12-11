@@ -21,6 +21,7 @@ class AuthController extends Controller
             'role_id' => Role::firstOrCreate(['name' => 'reader'])->id,
         ]);
 
+        // Ответ 201 содержит созданного пользователя. Поля из hidden модель исключит из JSON.
         return response()->json(['user' => $user], 201);
     }
 
@@ -43,6 +44,7 @@ class AuthController extends Controller
 
     public function logout(Request $request): Response
     {
+        // Отзываем токен, с которым пришёл запрос. Другие токены пользователя остаются действительными.
         $token = $request->user()->currentAccessToken();
 
         if ($token instanceof PersonalAccessToken) {

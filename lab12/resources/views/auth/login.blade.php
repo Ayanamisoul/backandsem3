@@ -20,6 +20,7 @@
     @endif
 
     <form class="signin-form" action="{{ route('login.submit') }}" method="POST">
+        {{-- Запрос входа относится к веб-сессии и проходит проверку CSRF. --}}
         @csrf
         <div class="form-group">
             <label for="email">Email</label>

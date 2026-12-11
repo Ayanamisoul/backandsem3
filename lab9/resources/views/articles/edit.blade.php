@@ -15,6 +15,7 @@
         </div>
     @endif
 
+    {{-- Адрес формы содержит ID статьи, чтобы обновить конкретную запись. --}}
     <form class="signin-form" action="{{ route('articles.update', $article->id) }}" method="POST">
         @csrf
         {{-- Форма отправляет POST, а поле _method указывает Laravel обработать его как PUT. --}}

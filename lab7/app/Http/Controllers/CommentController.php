@@ -51,6 +51,7 @@ class CommentController extends Controller
         return redirect()->route('articles.show', $articleId);
     }
 
+    // Создание и редактирование используют одинаковые требования к тексту.
     private function validateComment(Request $request): array
     {
         return $request->validate([

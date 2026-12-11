@@ -22,6 +22,7 @@ class MailDailyStatistics extends Command
         $end = $start->copy()->addDay();
 
         $views = ArticleView::where('created_at', '>=', $start)->where('created_at', '<', $end)->count();
+        // Считаем записи, созданные сегодня. Статус публикации комментария в этом счётчике не фильтруем.
         $comments = Comment::where('created_at', '>=', $start)->where('created_at', '<', $end)->count();
 
         $date = $start->format('d.m.Y');

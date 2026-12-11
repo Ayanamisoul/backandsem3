@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Route;
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 
+// Список и просмотр открыты гостям, а операции записи объявлены в защищённой группе ниже.
 Route::get('/articles', [ArticleController::class, 'index'])->name('api.articles.index');
 Route::get('/articles/{article}', [ArticleController::class, 'show'])
     ->whereNumber('article')->middleware('article.view')->name('api.articles.show');

@@ -4,6 +4,7 @@
 
 <li>
     <details class="notification-menu">
+        {{-- Число рядом с названием равно количеству непрочитанных записей. --}}
         <summary>Уведомления ({{ $notifications->count() }})</summary>
         <div class="notification-panel">
             {{-- Клик отправляет POST, потому что открытие уведомления отмечает его прочитанным. --}}

@@ -10,6 +10,7 @@ Route::get('/', [MainController::class, 'index'])->name('home');
 // Страница galery — отображение full_image
 Route::get('/galery/{id}', [MainController::class, 'gallery'])->name('gallery');
 
+// Для статической страницы достаточно вернуть шаблон прямо из маршрута.
 Route::get('/about', function () {
     return view('about');
 })->name('about');

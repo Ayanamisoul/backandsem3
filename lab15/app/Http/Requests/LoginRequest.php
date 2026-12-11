@@ -6,6 +6,7 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class LoginRequest extends FormRequest
 {
+    // Здесь проверяется формат полей. Сравнение пароля с хешем выполняет контроллер.
     public function rules(): array
     {
         return [

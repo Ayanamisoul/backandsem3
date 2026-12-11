@@ -15,6 +15,7 @@
         </div>
     @endif
 
+    {{-- Отправка формы вызывает articles.store. Проверка обязательных полей выполняется на сервере. --}}
     <form class="signin-form" action="{{ route('articles.store') }}" method="POST">
         @csrf
         <div class="form-group">

@@ -14,6 +14,7 @@ Route::get('/', [MainController::class, 'index'])->name('home');
 // Страница galery — отображение full_image
 Route::get('/galery/{id}', [MainController::class, 'gallery'])->name('gallery');
 
+// Для статической страницы достаточно вернуть шаблон прямо из маршрута.
 Route::get('/about', function () {
     return view('about');
 })->name('about');
@@ -32,8 +33,10 @@ Route::get('/contacts', function () {
 
 // Гость: регистрация и авторизация
 Route::get('/signin', [AuthController::class, 'create'])->name('signin');
+// Отправка формы идёт на тот же адрес методом POST и вызывает обработчик регистрации.
 Route::post('/signin', [AuthController::class, 'registration'])->name('signin.submit');
 Route::get('/login', [AuthController::class, 'loginForm'])->name('login');
+// GET открывает форму входа, POST передаёт введённые данные в AuthController.
 Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
 
 // Публичный просмотр списка новостей

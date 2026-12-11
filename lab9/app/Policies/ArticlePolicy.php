@@ -6,6 +6,7 @@ use App\Models\Article;
 use App\Models\User;
 use Illuminate\Auth\Access\Response;
 
+// Политика применяется на сервере к изменению статей. Разрешение модератора задаёт Gate::before.
 class ArticlePolicy
 {
     /**

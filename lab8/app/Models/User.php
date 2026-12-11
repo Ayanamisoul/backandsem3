@@ -2,14 +2,20 @@
 
 namespace App\Models;
 
+// Импорт для варианта с обязательным подтверждением email. В текущей модели он отключён.
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 
+// Модель User представляет запись таблицы users.
+// Authenticatable позволяет Laravel хранить вход в сессии и проверять пароль пользователя.
 class User extends Authenticatable
 {
+    // HasFactory связывает модель с фабрикой тестовых пользователей.
+    // Notifiable добавляет отправку уведомлений и доступ к списку полученных записей.
+    // HasApiTokens добавляет методы выдачи и отзыва токенов Sanctum.
     /** @use HasFactory<\Database\Factories\UserFactory> */
     use HasApiTokens, HasFactory, Notifiable;
 
@@ -18,10 +24,15 @@ class User extends Authenticatable
      *
      * @var list<string>
      */
+    // Перечисленные поля можно присвоить одним вызовом create() или fill().
     protected $fillable = [
+        // Отображаемое имя, которое видно у автора комментария.
         'name',
+        // Адрес, по которому контроллер находит пользователя при входе.
         'email',
+        // При сохранении приводится к хешу. Настройка находится в casts().
         'password',
+        // Связь с таблицей roles. При регистрации сервер назначает роль читателя.
         'role_id',
     ];
 
@@ -30,6 +41,7 @@ class User extends Authenticatable
      */
     public function role()
     {
+        // Eloquent берёт role_id этой записи и загружает соответствующую роль.
         return $this->belongsTo(Role::class);
     }
 
@@ -38,6 +50,7 @@ class User extends Authenticatable
      */
     public function comments()
     {
+        // Поиск идёт по user_id в comments. Эту связь использует список «Мои комментарии».
         return $this->hasMany(Comment::class);
     }
 
@@ -46,8 +59,10 @@ class User extends Authenticatable
      *
      * @var list<string>
      */
+    // Настройка действует при превращении модели в массив или JSON. Поля остаются в БД.
     protected $hidden = [
         'password',
+        // Служебное значение Laravel для функции «Запомнить меня». Его тоже скрываем из JSON.
         'remember_token',
     ];
 
@@ -59,6 +74,7 @@ class User extends Authenticatable
     protected function casts(): array
     {
         return [
+            // Преобразуем сохранённую дату подтверждения email в объект даты.
             'email_verified_at' => 'datetime',
             // Приведение hashed хеширует пароль при присвоении модели.
             'password' => 'hashed',

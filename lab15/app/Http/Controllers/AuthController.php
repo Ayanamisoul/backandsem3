@@ -54,6 +54,7 @@ class AuthController extends Controller
     {
         $credentials = $request->validated();
 
+        // Сначала находим учётную запись по email, затем сравниваем введённый пароль с хешем.
         $user = User::where('email', $credentials['email'])->first();
 
         if (!$user || !Hash::check($credentials['password'], $user->password)) {

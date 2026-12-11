@@ -61,6 +61,7 @@ class CommentController extends Controller
             : redirect()->route('articles.show', $articleId)->with('status', 'Комментарий удалён.');
     }
 
+    // Создание и редактирование используют одинаковые требования к тексту.
     private function validateComment(Request $request): array
     {
         return $request->validate([

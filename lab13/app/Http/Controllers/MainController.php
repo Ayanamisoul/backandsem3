@@ -29,6 +29,7 @@ class MainController extends Controller
             abort(404);
         }
 
+        // Передаём шаблону только выбранную запись. В ней есть имя файла полного изображения.
         return view('gallery', ['article' => $articles[$id]]);
     }
 }

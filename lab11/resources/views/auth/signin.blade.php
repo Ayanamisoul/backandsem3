@@ -12,6 +12,7 @@
     @if ($errors->any())
         <div class="errors">
             <ul>
+                {{-- При ошибках Laravel возвращает форму с сообщениями проверки полей. --}}
                 @foreach ($errors->all() as $error)
                     <li>{{ $error }}</li>
                 @endforeach

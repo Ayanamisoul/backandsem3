@@ -112,6 +112,7 @@ class CommentController extends Controller
         return $redirect->with('status', 'Изменённый комментарий отправлен на модерацию.');
     }
 
+    // Удаление проверяет право на конкретный комментарий и возвращает в нужный список.
     public function destroy(Request $request, Comment $comment)
     {
         $this->authorize('delete', $comment);
@@ -138,6 +139,7 @@ class CommentController extends Controller
             ->where('body', $comment->body);
     }
 
+    // Создание и редактирование используют одинаковые требования к тексту.
     private function validateComment(Request $request): array
     {
         return $request->validate([

@@ -7,6 +7,7 @@ Route::get('/', function () {
     return view('home');
 })->name('home');
 
+// Для статической страницы достаточно вернуть шаблон прямо из маршрута.
 Route::get('/about', function () {
     return view('about');
 })->name('about');

@@ -6,6 +6,7 @@ use Illuminate\Foundation\Http\FormRequest;
 
 class RegisterUserRequest extends FormRequest
 {
+    // Эти правила общие для браузерной регистрации и API.
     public function rules(): array
     {
         return [

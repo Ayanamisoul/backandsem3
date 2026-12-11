@@ -69,6 +69,7 @@ class AuthController extends Controller
             'password.required' => 'Поле "Пароль" обязательно для заполнения',
         ]);
 
+        // Сначала находим учётную запись по email, затем сравниваем введённый пароль с хешем.
         $user = User::where('email', $credentials['email'])->first();
 
         if (!$user || !Hash::check($credentials['password'], $user->password)) {

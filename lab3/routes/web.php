@@ -11,6 +11,7 @@ Route::get('/', [MainController::class, 'index'])->name('home');
 // Страница galery — отображение full_image
 Route::get('/galery/{id}', [MainController::class, 'gallery'])->name('gallery');
 
+// Для статической страницы достаточно вернуть шаблон прямо из маршрута.
 Route::get('/about', function () {
     return view('about');
 })->name('about');
@@ -31,4 +32,5 @@ Route::get('/contacts', function () {
 Route::get('/signin', [AuthController::class, 'create'])->name('signin');
 
 // Обработка формы регистрации (валидация + JSON-ответ)
+// Отправка формы идёт на тот же адрес методом POST и вызывает обработчик регистрации.
 Route::post('/signin', [AuthController::class, 'registration'])->name('signin.submit');

@@ -53,6 +53,7 @@ class ArticleCache
         Cache::lock(self::DETAILS_LOCK, 10)->block(5, fn () => Cache::forget("articles:show:{$id}"));
     }
 
+    // Редактирование и удаление статьи могут затронуть и список, и карточку.
     public function flush(): void
     {
         Cache::lock(self::DETAILS_LOCK, 10)->block(5, fn () => Cache::flush());
