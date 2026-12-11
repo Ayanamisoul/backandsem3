@@ -13,12 +13,7 @@ class CommentController extends Controller
      */
     public function store(Request $request, Article $article)
     {
-        $validated = $request->validate([
-            'body' => 'required|string|min:2|max:2000',
-        ], [
-            'body.required' => 'Комментарий не может быть пустым',
-            'body.min'      => 'Комментарий должен содержать минимум 2 символа',
-        ]);
+        $validated = $this->validateComment($request);
 
         $article->comments()->create([
             'user_id' => $request->user()->id,
@@ -28,9 +23,22 @@ class CommentController extends Controller
         return redirect()->route('articles.show', $article->id);
     }
 
-    /**
-     * Удаление комментария (только модератор)
-     */
+    public function edit(Comment $comment)
+    {
+        $this->authorize('update', $comment);
+
+        return view('comments.edit', ['comment' => $comment->load('article')]);
+    }
+
+    public function update(Request $request, Comment $comment)
+    {
+        $this->authorize('update', $comment);
+
+        $comment->update($this->validateComment($request));
+
+        return redirect()->route('articles.show', $comment->article_id)->with('status', 'Комментарий изменён.');
+    }
+
     public function destroy(Comment $comment)
     {
         $this->authorize('delete', $comment);
@@ -39,5 +47,15 @@ class CommentController extends Controller
         $comment->delete();
 
         return redirect()->route('articles.show', $articleId);
+    }
+
+    private function validateComment(Request $request): array
+    {
+        return $request->validate([
+            'body' => 'required|string|min:2|max:2000',
+        ], [
+            'body.required' => 'Комментарий не может быть пустым',
+            'body.min' => 'Комментарий должен содержать минимум 2 символа',
+        ]);
     }
 }

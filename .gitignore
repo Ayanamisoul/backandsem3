@@ -1,17 +1,17 @@
-# Dependencies
+# Зависимости
 node_modules/
 vendor/
 
-# Environment
+# Окружение
 .env
 .env.*
 !.env.example
 
-# IDE
+# Настройки редакторов
 .idea/
 .vscode/
 
-# OS
+# Служебные файлы операционной системы
 .DS_Store
 Thumbs.db
 

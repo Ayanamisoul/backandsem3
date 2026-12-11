@@ -9,12 +9,11 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Stateful Domains
+    | Домены с сессионной аутентификацией API
     |--------------------------------------------------------------------------
     |
-    | Requests from the following domains / hosts will receive stateful API
-    | authentication cookies. Typically, these should include your local
-    | and production domains which access your API via a frontend SPA.
+    | Запросы с перечисленных доменов могут использовать cookie для аутентификации
+    | в API. Обычно список включает локальные и рабочие домены клиентского SPA.
     |
     */
 
@@ -27,13 +26,11 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Sanctum Guards
+    | Механизмы аутентификации Sanctum
     |--------------------------------------------------------------------------
     |
-    | This array contains the authentication guards that will be checked when
-    | Sanctum is trying to authenticate a request. If none of these guards
-    | are able to authenticate the request, Sanctum will use the bearer
-    | token that's present on an incoming request for authentication.
+    | Sanctum сначала проверяет перечисленные механизмы аутентификации. Если они
+    | не распознали пользователя, Sanctum проверяет Bearer-токен из запроса.
     |
     */
 
@@ -41,12 +38,11 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Expiration Minutes
+    | Срок действия токена
     |--------------------------------------------------------------------------
     |
-    | This value controls the number of minutes until an issued token will be
-    | considered expired. This will override any values set in the token's
-    | "expires_at" attribute, but first-party sessions are not affected.
+    | Количество минут до истечения токена. Общий срок применяется поверх значения
+    | expires_at отдельного токена. Настройка не меняет срок действия веб-сессий.
     |
     */
 
@@ -54,14 +50,14 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Token Prefix
+    | Префикс токенов
     |--------------------------------------------------------------------------
     |
-    | Sanctum can prefix new tokens in order to take advantage of numerous
-    | security scanning initiatives maintained by open source platforms
-    | that notify developers if they commit tokens into repositories.
+    | Sanctum может добавлять префикс к новым токенам, чтобы системы поиска
+    | секретов могли распознать токен при случайной публикации в репозитории.
     |
-    | See: https://docs.github.com/en/code-security/secret-scanning/about-secret-scanning
+    | Справка:
+    | https://docs.github.com/en/code-security/secret-scanning/about-secret-scanning
     |
     */
 
@@ -69,12 +65,11 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Sanctum Middleware
+    | Middleware Sanctum
     |--------------------------------------------------------------------------
     |
-    | When authenticating your first-party SPA with Sanctum you may need to
-    | customize some of the middleware Sanctum uses while processing the
-    | request. You may change the middleware listed below as required.
+    | Посредники, которые Sanctum использует для аутентификации собственного
+    | клиентского SPA. Здесь можно изменить соответствующие классы middleware.
     |
     */
 

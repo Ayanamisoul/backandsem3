@@ -181,6 +181,14 @@
         .comment form {
             margin: 5px 0;
         }
+        .comment-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .comment-actions .btn, .comment .comment-actions form { margin: 0; }
         main { flex: 1; padding: 30px; }
         footer {
             background-color: #333;

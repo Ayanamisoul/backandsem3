@@ -52,13 +52,7 @@
                 <span class="comment-date">{{ $comment->created_at->format('d.m.Y H:i') }}</span>
                 <p>{{ $comment->body }}</p>
 
-                @can('delete', $comment)
-                    <form action="{{ route('comments.destroy', $comment->id) }}" method="POST">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit" class="btn-danger">Удалить</button>
-                    </form>
-                @endcan
+                @include('comments.actions')
             </div>
         @empty
             <p>Комментариев пока нет.</p>

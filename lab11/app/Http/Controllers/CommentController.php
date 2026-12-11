@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Article;
 use App\Models\Comment;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
 
 class CommentController extends Controller
@@ -29,12 +30,7 @@ class CommentController extends Controller
      */
     public function store(Request $request, Article $article)
     {
-        $validated = $request->validate([
-            'body' => 'required|string|min:2|max:2000',
-        ], [
-            'body.required' => 'Комментарий не может быть пустым',
-            'body.min'      => 'Комментарий должен содержать минимум 2 символа',
-        ]);
+        $validated = $this->validateComment($request);
 
         $article->comments()->create([
             'user_id'   => $request->user()->id,
@@ -50,11 +46,15 @@ class CommentController extends Controller
     /**
      * Принять комментарий (модератор)
      */
-    public function accept(Comment $comment)
+    public function accept(Request $request, Comment $comment)
     {
         $this->authorize('moderate', Comment::class);
 
-        $comment->update(['confirmed' => true]);
+        $approved = $this->pendingVersion($request, $comment)?->update(['confirmed' => true]);
+
+        if (!$approved) {
+            return redirect()->route('comments.index')->with('status', 'Комментарий уже изменён или обработан.');
+        }
 
         return redirect()->route('comments.index');
     }
@@ -62,25 +62,82 @@ class CommentController extends Controller
     /**
      * Отклонить комментарий — комментарий удаляется (модератор)
      */
-    public function reject(Comment $comment)
+    public function reject(Request $request, Comment $comment)
     {
         $this->authorize('moderate', Comment::class);
 
-        $comment->delete();
+        if (!$this->pendingVersion($request, $comment)?->delete()) {
+            return redirect()->route('comments.index')->with('status', 'Комментарий уже изменён или обработан.');
+        }
 
         return redirect()->route('comments.index');
     }
 
-    /**
-     * Удаление комментария (только модератор)
-     */
-    public function destroy(Comment $comment)
+    public function mine(Request $request)
+    {
+        $comments = $request->user()->comments()->with('article')->latest('id')->paginate(10);
+
+        return view('comments.mine', ['comments' => $comments]);
+    }
+
+    public function edit(Comment $comment)
+    {
+        $this->authorize('update', $comment);
+
+        return view('comments.edit', ['comment' => $comment->load('article')]);
+    }
+
+    public function update(Request $request, Comment $comment)
+    {
+        $this->authorize('update', $comment);
+        $validated = $this->validateComment($request);
+
+        $redirect = redirect()->route('articles.show', $comment->article_id);
+        if ($comment->body === $validated['body']) {
+            return $redirect->with('status', 'Текст комментария остался прежним.');
+        }
+
+        // Сохраняем новый текст и статус модерации одним запросом.
+        $updated = Comment::whereKey($comment->id)->update([
+            'body' => $validated['body'],
+            'confirmed' => false,
+        ]);
+        abort_if($updated === 0, 404);
+
+        return $redirect->with('status', 'Изменённый комментарий отправлен на модерацию.');
+    }
+
+    public function destroy(Request $request, Comment $comment)
     {
         $this->authorize('delete', $comment);
 
         $articleId = $comment->article_id;
         $comment->delete();
 
-        return redirect()->route('articles.show', $articleId);
+        return $request->input('from') === 'mine'
+            ? redirect()->route('comments.mine')->with('status', 'Комментарий удалён.')
+            : redirect()->route('articles.show', $articleId)->with('status', 'Комментарий удалён.');
+    }
+
+    private function pendingVersion(Request $request, Comment $comment): ?Builder
+    {
+        $revision = hash('sha256', $comment->body);
+        if ($request->input('revision', $revision) !== $revision) {
+            return null;
+        }
+
+        return Comment::whereKey($comment->id)
+            ->where('confirmed', false)
+            ->where('body', $comment->body);
+    }
+
+    private function validateComment(Request $request): array
+    {
+        return $request->validate([
+            'body' => 'required|string|min:2|max:2000',
+        ], [
+            'body.required' => 'Комментарий не может быть пустым',
+            'body.min' => 'Комментарий должен содержать минимум 2 символа',
+        ]);
     }
 }

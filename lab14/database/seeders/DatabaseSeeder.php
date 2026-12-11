@@ -12,7 +12,7 @@ use Illuminate\Database\Seeder;
 class DatabaseSeeder extends Seeder
 {
     /**
-     * Seed the application's database.
+     * Заполнить базу тестовыми данными.
      */
     public function run(): void
     {

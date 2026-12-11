@@ -6,12 +6,11 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Default Cache Store
+    | Хранилище кэша по умолчанию
     |--------------------------------------------------------------------------
     |
-    | This option controls the default cache store that will be used by the
-    | framework. This connection is utilized if another isn't explicitly
-    | specified when running a cache operation inside the application.
+    | Laravel использует это хранилище для операций с кэшем, если вызов явно не
+    | указывает другое.
     |
     */
 
@@ -19,16 +18,14 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Cache Stores
+    | Хранилища кэша
     |--------------------------------------------------------------------------
     |
-    | Here you may define all of the cache "stores" for your application as
-    | well as their drivers. You may even define multiple stores for the
-    | same cache driver to group types of items stored in your caches.
+    | Хранилища кэша приложения и их драйверы. Можно настроить несколько хранилищ
+    | на одном драйвере, чтобы сгруппировать разные данные.
     |
-    | Supported drivers: "array", "database", "file", "memcached",
-    |                    "redis", "dynamodb", "octane",
-    |                    "failover", "null"
+    | Драйверы: "array", "database", "file", "memcached", "redis", "dynamodb",
+    | "octane", "failover", "null".
     |
     */
 
@@ -103,12 +100,11 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Cache Key Prefix
+    | Префикс ключей кэша
     |--------------------------------------------------------------------------
     |
-    | When utilizing the APC, database, memcached, Redis, and DynamoDB cache
-    | stores, there might be other applications using the same cache. For
-    | that reason, you may prefix every cache key to avoid collisions.
+    | Префикс защищает от совпадений ключей, когда несколько приложений используют
+    | одно хранилище APC, базы данных, Memcached, Redis или DynamoDB.
     |
     */
 

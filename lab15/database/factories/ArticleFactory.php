@@ -10,7 +10,7 @@ use Illuminate\Database\Eloquent\Factories\Factory;
 class ArticleFactory extends Factory
 {
     /**
-     * Define the model's default state.
+     * Атрибуты модели, которые фабрика задаёт по умолчанию.
      *
      * @return array<string, mixed>
      */

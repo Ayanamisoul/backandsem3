@@ -18,8 +18,8 @@ Model. Migration. Seeder. Eloquent. Blade. Controller. Policies. Gate.
 - **Комментарии**: модель `Comment` (article_id, user_id, body), связи
   `Article::comments()`, `Comment::article()/user()`. Читатель может
   просматривать новости и **добавлять комментарии**
-  (`POST /articles/{id}/comments`), удалять комментарии может только
-  модератор (`CommentPolicy::delete`).
+  (`POST /articles/{id}/comments`). Редактирование и удаление доступны
+  модератору через `CommentPolicy` и `Gate::before`.
 - **Панель навигации**: вкладка «Создать новость» показывается только
   модератору (`@can('create', Article::class)`); кнопки
   редактирования/удаления в списках — тоже.
@@ -39,4 +39,4 @@ php artisan migrate --seed && php artisan serve
   редактирования; `GET /articles/create` → 403 с сообщением; комментарий
   добавить можно, удалить — нельзя (403).
 - Войти как **модератор**: доступны создание/редактирование/удаление новостей
-  и удаление комментариев.
+  и редактирование и удаление комментариев.

@@ -4,13 +4,11 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Default Mailer
+    | Почтовый транспорт по умолчанию
     |--------------------------------------------------------------------------
     |
-    | This option controls the default mailer that is used to send all email
-    | messages unless another mailer is explicitly specified when sending
-    | the message. All additional mailers can be configured within the
-    | "mailers" array. Examples of each type of mailer are provided.
+    | Laravel отправляет письма через этот транспорт, если при отправке не указан
+    | другой. Доступные транспорты задаются в массиве mailers.
     |
     */
 
@@ -18,20 +16,14 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Mailer Configurations
+    | Настройки почтовых транспортов
     |--------------------------------------------------------------------------
     |
-    | Here you may configure all of the mailers used by your application plus
-    | their respective settings. Several examples have been configured for
-    | you and you are free to add your own as your application requires.
+    | Параметры каждого почтового транспорта приложения. Можно добавить свои
+    | транспорты на поддерживаемых драйверах.
     |
-    | Laravel supports a variety of mail "transport" drivers that can be used
-    | when delivering an email. You may specify which one you're using for
-    | your mailers below. You may also add additional mailers if needed.
-    |
-    | Supported: "smtp", "sendmail", "mailgun", "ses", "ses-v2",
-    |            "postmark", "resend", "log", "array",
-    |            "failover", "roundrobin"
+    | Драйверы: "smtp", "sendmail", "mailgun", "ses", "ses-v2", "postmark",
+    | "resend", "log", "array", "failover", "roundrobin".
     |
     */
 
@@ -101,12 +93,11 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Global "From" Address
+    | Адрес отправителя по умолчанию
     |--------------------------------------------------------------------------
     |
-    | You may wish for all emails sent by your application to be sent from
-    | the same address. Here you may specify a name and address that is
-    | used globally for all emails that are sent by your application.
+    | Общие имя и адрес отправителя для писем приложения. Почтовый класс может
+    | явно задать другого отправителя.
     |
     */
 

@@ -14,7 +14,7 @@ class NewArticleEvent implements ShouldBroadcast
     use Dispatchable, InteractsWithSockets, SerializesModels;
 
     /**
-     * Create a new event instance.
+     * Создать событие публикации статьи.
      */
     public function __construct(public Article $article)
     {

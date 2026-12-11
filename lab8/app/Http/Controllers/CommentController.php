@@ -13,12 +13,7 @@ class CommentController extends Controller
      */
     public function store(Request $request, Article $article)
     {
-        $validated = $request->validate([
-            'body' => 'required|string|min:2|max:2000',
-        ], [
-            'body.required' => 'Комментарий не может быть пустым',
-            'body.min'      => 'Комментарий должен содержать минимум 2 символа',
-        ]);
+        $validated = $this->validateComment($request);
 
         $article->comments()->create([
             'user_id' => $request->user()->id,
@@ -28,16 +23,48 @@ class CommentController extends Controller
         return redirect()->route('articles.show', $article->id);
     }
 
-    /**
-     * Удаление комментария (только модератор)
-     */
-    public function destroy(Comment $comment)
+    public function mine(Request $request)
+    {
+        $comments = $request->user()->comments()->with('article')->latest('id')->paginate(10);
+
+        return view('comments.mine', ['comments' => $comments]);
+    }
+
+    public function edit(Comment $comment)
+    {
+        $this->authorize('update', $comment);
+
+        return view('comments.edit', ['comment' => $comment->load('article')]);
+    }
+
+    public function update(Request $request, Comment $comment)
+    {
+        $this->authorize('update', $comment);
+
+        $comment->update($this->validateComment($request));
+
+        return redirect()->route('articles.show', $comment->article_id)->with('status', 'Комментарий изменён.');
+    }
+
+    public function destroy(Request $request, Comment $comment)
     {
         $this->authorize('delete', $comment);
 
         $articleId = $comment->article_id;
         $comment->delete();
 
-        return redirect()->route('articles.show', $articleId);
+        return $request->input('from') === 'mine'
+            ? redirect()->route('comments.mine')->with('status', 'Комментарий удалён.')
+            : redirect()->route('articles.show', $articleId)->with('status', 'Комментарий удалён.');
+    }
+
+    private function validateComment(Request $request): array
+    {
+        return $request->validate([
+            'body' => 'required|string|min:2|max:2000',
+        ], [
+            'body.required' => 'Комментарий не может быть пустым',
+            'body.min' => 'Комментарий должен содержать минимум 2 символа',
+        ]);
     }
 }

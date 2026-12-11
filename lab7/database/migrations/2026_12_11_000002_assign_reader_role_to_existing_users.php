@@ -20,6 +20,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        // Readers assigned before this migration keep their role on rollback.
+        // При откате пользователи сохраняют назначенную роль читателя.
     }
 };

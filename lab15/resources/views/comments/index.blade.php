@@ -5,6 +5,10 @@
 @section('content')
     <h1>Комментарии, ожидающие модерации ({{ $comments->count() }})</h1>
 
+    @if (session('status'))
+        <p class="success" role="status">{{ session('status') }}</p>
+    @endif
+
     @forelse ($comments as $comment)
         <div class="comment">
             <strong>{{ $comment->user->name }}</strong>
@@ -12,13 +16,18 @@
             <p>К статье: <a href="{{ route('articles.show', $comment->article_id) }}">{{ $comment->article->name }}</a></p>
             <p>{{ $comment->body }}</p>
 
-            <div style="display: flex; gap: 10px;">
+            <div class="comment-actions">
+                @can('update', $comment)
+                    <a href="{{ route('comments.edit', $comment) }}" class="btn">Редактировать</a>
+                @endcan
                 <form action="{{ route('comments.accept', $comment->id) }}" method="POST">
                     @csrf
+                    <input type="hidden" name="revision" value="{{ hash('sha256', $comment->body) }}">
                     <button type="submit" class="btn-accept">Принять</button>
                 </form>
                 <form action="{{ route('comments.reject', $comment->id) }}" method="POST">
                     @csrf
+                    <input type="hidden" name="revision" value="{{ hash('sha256', $comment->body) }}">
                     <button type="submit" class="btn-danger">Отклонить</button>
                 </form>
             </div>

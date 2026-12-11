@@ -6,15 +6,14 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Default Session Driver
+    | Драйвер сессии по умолчанию
     |--------------------------------------------------------------------------
     |
-    | This option determines the default session driver that is utilized for
-    | incoming requests. Laravel supports a variety of storage options to
-    | persist session data. Database storage is a great default choice.
+    | Хранилище сессий для входящих запросов. Для хранения сессий можно
+    | использовать таблицу базы данных.
     |
-    | Supported: "file", "cookie", "database", "memcached",
-    |            "redis", "dynamodb", "array"
+    | Драйверы: "file", "cookie", "database", "memcached", "redis", "dynamodb",
+    | "array".
     |
     */
 
@@ -22,13 +21,11 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Session Lifetime
+    | Срок действия сессии
     |--------------------------------------------------------------------------
     |
-    | Here you may specify the number of minutes that you wish the session
-    | to be allowed to remain idle before it expires. If you want them
-    | to expire immediately when the browser is closed then you may
-    | indicate that via the expire_on_close configuration option.
+    | Количество минут бездействия до истечения сессии. Чтобы сессия завершалась
+    | при закрытии браузера, используется expire_on_close.
     |
     */
 
@@ -38,12 +35,11 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Session Encryption
+    | Шифрование данных сессии
     |--------------------------------------------------------------------------
     |
-    | This option allows you to easily specify that all of your session data
-    | should be encrypted before it's stored. All encryption is performed
-    | automatically by Laravel and you may use the session like normal.
+    | Laravel автоматически шифрует данные сессии перед сохранением при включённой
+    | настройке. Код приложения обращается к сессии обычным способом.
     |
     */
 
@@ -51,12 +47,11 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Session File Location
+    | Расположение файлов сессий
     |--------------------------------------------------------------------------
     |
-    | When utilizing the "file" session driver, the session files are placed
-    | on disk. The default storage location is defined here; however, you
-    | are free to provide another location where they should be stored.
+    | Каталог хранения сессий при использовании драйвера file. Его можно
+    | переопределить.
     |
     */
 
@@ -64,12 +59,11 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Session Database Connection
+    | Подключение для сессий
     |--------------------------------------------------------------------------
     |
-    | When using the "database" or "redis" session drivers, you may specify a
-    | connection that should be used to manage these sessions. This should
-    | correspond to a connection in your database configuration options.
+    | Подключение к базе данных или Redis для хранения сессий. Имя должно
+    | совпадать с подключением в конфигурации БД.
     |
     */
 
@@ -77,12 +71,10 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Session Database Table
+    | Таблица сессий
     |--------------------------------------------------------------------------
     |
-    | When using the "database" session driver, you may specify the table to
-    | be used to store sessions. Of course, a sensible default is defined
-    | for you; however, you're welcome to change this to another table.
+    | Имя таблицы для хранения сессий при использовании драйвера database.
     |
     */
 
@@ -90,14 +82,13 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Session Cache Store
+    | Кэш для хранения сессий
     |--------------------------------------------------------------------------
     |
-    | When using one of the framework's cache driven session backends, you may
-    | define the cache store which should be used to store the session data
-    | between requests. This must match one of your defined cache stores.
+    | Хранилище кэша для данных сессии между запросами. Должно совпадать с
+    | настроенным хранилищем кэша.
     |
-    | Affects: "dynamodb", "memcached", "redis"
+    | Применяется к драйверам "dynamodb", "memcached", "redis".
     |
     */
 
@@ -105,12 +96,11 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Session Sweeping Lottery
+    | Вероятность очистки сессий
     |--------------------------------------------------------------------------
     |
-    | Some session drivers must manually sweep their storage location to get
-    | rid of old sessions from storage. Here are the chances that it will
-    | happen on a given request. By default, the odds are 2 out of 100.
+    | Некоторые драйверы очищают просроченные сессии во время запросов. Здесь
+    | указана вероятность очистки на каждом запросе. По умолчанию — 2 из 100.
     |
     */
 
@@ -118,12 +108,10 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Session Cookie Name
+    | Имя cookie сессии
     |--------------------------------------------------------------------------
     |
-    | Here you may change the name of the session cookie that is created by
-    | the framework. Typically, you should not need to change this value
-    | since doing so does not grant a meaningful security improvement.
+    | Имя cookie, в которой Laravel хранит идентификатор сессии.
     |
     */
 
@@ -134,12 +122,11 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Session Cookie Path
+    | Путь cookie сессии
     |--------------------------------------------------------------------------
     |
-    | The session cookie path determines the path for which the cookie will
-    | be regarded as available. Typically, this will be the root path of
-    | your application, but you're free to change this when necessary.
+    | Часть URL, для которой доступна cookie сессии. Обычно используется корневой
+    | путь приложения.
     |
     */
 
@@ -147,12 +134,11 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Session Cookie Domain
+    | Домен cookie сессии
     |--------------------------------------------------------------------------
     |
-    | This value determines the domain and subdomains the session cookie is
-    | available to. By default, the cookie will be available to the root
-    | domain and all subdomains. Typically, this shouldn't be changed.
+    | Домен и поддомены, для которых браузер передаёт cookie сессии. Параметр
+    | переопределяют, когда нужно делить cookie между поддоменами.
     |
     */
 
@@ -160,12 +146,11 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | HTTPS Only Cookies
+    | Cookie только по HTTPS
     |--------------------------------------------------------------------------
     |
-    | By setting this option to true, session cookies will only be sent back
-    | to the server if the browser has a HTTPS connection. This will keep
-    | the cookie from being sent to you when it can't be done securely.
+    | При включённой настройке браузер отправляет cookie сессии по защищённому
+    | соединению.
     |
     */
 
@@ -173,12 +158,11 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | HTTP Access Only
+    | Cookie только для HTTP
     |--------------------------------------------------------------------------
     |
-    | Setting this value to true will prevent JavaScript from accessing the
-    | value of the cookie and the cookie will only be accessible through
-    | the HTTP protocol. It's unlikely you should disable this option.
+    | С атрибутом HttpOnly JavaScript не может прочитать cookie. Браузер
+    | по-прежнему отправляет её в подходящих HTTP-запросах.
     |
     */
 
@@ -186,16 +170,16 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Same-Site Cookies
+    | Правила SameSite для cookie
     |--------------------------------------------------------------------------
     |
-    | This option determines how your cookies behave when cross-site requests
-    | take place, and can be used to mitigate CSRF attacks. By default, we
-    | will set this value to "lax" to permit secure cross-site requests.
+    | Определяет передачу cookie в межсайтовых запросах и помогает снижать риск
+    | CSRF. Значение по умолчанию — lax.
     |
-    | See: https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie#samesitesamesite-value
+    | Поддерживаемые значения: "lax", "strict", "none", null.
     |
-    | Supported: "lax", "strict", "none", null
+    | Справка:
+    | https://developer.mozilla.org/en-US/docs/Web/HTTP/Headers/Set-Cookie#samesitesamesite-value
     |
     */
 
@@ -203,12 +187,11 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Partitioned Cookies
+    | Разделённые cookie
     |--------------------------------------------------------------------------
     |
-    | Setting this value to true will tie the cookie to the top-level site for
-    | a cross-site context. Partitioned cookies are accepted by the browser
-    | when flagged "secure" and the Same-Site attribute is set to "none".
+    | Привязывает межсайтовую cookie к сайту верхнего уровня. Для такой cookie
+    | нужны атрибут Secure и значение SameSite=None.
     |
     */
 

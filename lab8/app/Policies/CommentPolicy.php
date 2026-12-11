@@ -17,11 +17,17 @@ class CommentPolicy
         return Response::denyWithStatus(403, 'Модерация комментариев доступна только модератору');
     }
 
-    /**
-     * Удаление комментария — только модератор
-     */
+    public function update(User $user, Comment $comment): Response
+    {
+        return $user->id === $comment->user_id
+            ? Response::allow()
+            : Response::denyWithStatus(403, 'Редактировать комментарий могут его автор и модератор');
+    }
+
     public function delete(User $user, Comment $comment): Response
     {
-        return Response::denyWithStatus(403, 'Удаление комментариев доступно только модератору');
+        return $user->id === $comment->user_id
+            ? Response::allow()
+            : Response::denyWithStatus(403, 'Удалить комментарий могут его автор и модератор');
     }
 }

@@ -6,13 +6,11 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Default Database Connection Name
+    | Подключение к БД по умолчанию
     |--------------------------------------------------------------------------
     |
-    | Here you may specify which of the database connections below you wish
-    | to use as your default connection for database operations. This is
-    | the connection which will be utilized unless another connection
-    | is explicitly specified when you execute a query / statement.
+    | Laravel выполняет запросы через это подключение, если в запросе явно не
+    | выбрано другое.
     |
     */
 
@@ -20,12 +18,12 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Database Connections
+    | Подключения к базам данных
     |--------------------------------------------------------------------------
     |
-    | Below are all of the database connections defined for your application.
-    | An example configuration is provided for each database system which
-    | is supported by Laravel. You're free to add / remove connections.
+    | Настройки подключения к каждой базе данных, доступной приложению. Ниже
+    | приведены примеры для поддерживаемых Laravel СУБД. Состав подключений можно
+    | менять.
     |
     */
 
@@ -117,12 +115,11 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Migration Repository Table
+    | Таблица истории миграций
     |--------------------------------------------------------------------------
     |
-    | This table keeps track of all the migrations that have already run for
-    | your application. Using this information, we can determine which of
-    | the migrations on disk haven't actually been run on the database.
+    | Laravel записывает в эту таблицу выполненные миграции и использует её, чтобы
+    | определить, какие файлы предстоит применить.
     |
     */
 
@@ -133,12 +130,11 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Redis Databases
+    | Базы Redis
     |--------------------------------------------------------------------------
     |
-    | Redis is an open source, fast, and advanced key-value store that also
-    | provides a richer body of commands than a typical key-value system
-    | such as Memcached. You may define your connection settings here.
+    | Параметры подключения к Redis. Redis хранит значения по ключам и
+    | предоставляет команды для работы с разными структурами данных.
     |
     */
 

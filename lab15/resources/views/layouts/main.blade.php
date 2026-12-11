@@ -218,6 +218,14 @@
         .comment form {
             margin: 5px 0;
         }
+        .comment-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .comment-actions .btn, .comment .comment-actions form { margin: 0; }
         main { flex: 1; padding: 30px; }
         footer {
             background-color: #333;
@@ -245,6 +253,7 @@
                             <button type="submit" class="nav-logout">Выход</button>
                         </form>
                     </li>
+                    <li><a href="{{ route('comments.mine') }}">Мои комментарии</a></li>
                 @endauth
                 @can('create', App\Models\Article::class)
                     <li><a href="{{ route('articles.create') }}">Создать новость</a></li>

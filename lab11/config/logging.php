@@ -9,12 +9,11 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Default Log Channel
+    | Канал журналирования по умолчанию
     |--------------------------------------------------------------------------
     |
-    | This option defines the default log channel that is utilized to write
-    | messages to your logs. The value provided here should match one of
-    | the channels present in the list of "channels" configured below.
+    | Laravel пишет сообщения в выбранный канал. Его имя должно совпадать с одним
+    | из ключей массива channels.
     |
     */
 
@@ -22,12 +21,11 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Deprecations Log Channel
+    | Журнал устаревших возможностей
     |--------------------------------------------------------------------------
     |
-    | This option controls the log channel that should be used to log warnings
-    | regarding deprecated PHP and library features. This allows you to get
-    | your application ready for upcoming major versions of dependencies.
+    | Канал предупреждений об устаревших возможностях PHP и библиотек. Эти
+    | сообщения помогают подготовить приложение к обновлению зависимостей.
     |
     */
 
@@ -38,15 +36,14 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Log Channels
+    | Каналы журналирования
     |--------------------------------------------------------------------------
     |
-    | Here you may configure the log channels for your application. Laravel
-    | utilizes the Monolog PHP logging library, which includes a variety
-    | of powerful log handlers and formatters that you're free to use.
+    | Каналы, через которые приложение пишет логи. Laravel использует обработчики
+    | и форматирование Monolog.
     |
-    | Available drivers: "single", "daily", "slack", "syslog",
-    |                    "errorlog", "monolog", "custom", "stack"
+    | Драйверы: "single", "daily", "slack", "syslog", "errorlog", "monolog",
+    | "custom", "stack".
     |
     */
 

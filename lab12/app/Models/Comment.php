@@ -17,7 +17,7 @@ class Comment extends Model
     ];
 
     /**
-     * The attributes that should be cast.
+     * Типы, в которые модель преобразует атрибуты.
      *
      * @return array<string, string>
      */

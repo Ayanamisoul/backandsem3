@@ -54,5 +54,8 @@ Route::get('/articles/{article}', [ArticleController::class, 'show'])->name('art
 // Комментарии
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/articles/{article}/comments', [CommentController::class, 'store'])->name('comments.store')->whereNumber('article');
+    Route::get('/comments/mine', [CommentController::class, 'mine'])->name('comments.mine');
+    Route::get('/comments/{comment}/edit', [CommentController::class, 'edit'])->name('comments.edit')->whereNumber('comment');
+    Route::patch('/comments/{comment}', [CommentController::class, 'update'])->name('comments.update')->whereNumber('comment');
     Route::delete('/comments/{comment}', [CommentController::class, 'destroy'])->name('comments.destroy')->whereNumber('comment');
 });

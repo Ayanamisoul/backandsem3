@@ -40,7 +40,7 @@ class ArticleCache
 
     public function forgetPages(): void
     {
-        // A new namespace invalidates every page. Unreferenced keys expire naturally.
+        // Смена версии ключей сбрасывает все страницы списка. Старые записи удалятся по истечении срока.
         Cache::forget(self::PAGE_VERSION);
     }
 

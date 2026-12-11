@@ -4,12 +4,11 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Default Filesystem Disk
+    | Файловый диск по умолчанию
     |--------------------------------------------------------------------------
     |
-    | Here you may specify the default filesystem disk that should be used
-    | by the framework. The "local" disk, as well as a variety of cloud
-    | based disks are available to your application for file storage.
+    | Основное файловое хранилище приложения. Поддерживаются локальный диск и
+    | облачные хранилища.
     |
     */
 
@@ -17,14 +16,13 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Filesystem Disks
+    | Файловые диски
     |--------------------------------------------------------------------------
     |
-    | Below you may configure as many filesystem disks as necessary, and you
-    | may even configure multiple disks for the same driver. Examples for
-    | most supported storage drivers are configured here for reference.
+    | Доступные файловые хранилища приложения. На одном драйвере можно создать
+    | несколько дисков с разными настройками.
     |
-    | Supported drivers: "local", "ftp", "sftp", "s3"
+    | Драйверы: "local", "ftp", "sftp", "s3".
     |
     */
 
@@ -64,12 +62,11 @@ return [
 
     /*
     |--------------------------------------------------------------------------
-    | Symbolic Links
+    | Символические ссылки
     |--------------------------------------------------------------------------
     |
-    | Here you may configure the symbolic links that will be created when the
-    | `storage:link` Artisan command is executed. The array keys should be
-    | the locations of the links and the values should be their targets.
+    | Ссылки, которые создаёт php artisan storage:link. Ключ массива задаёт путь
+    | ссылки, значение — каталог, на который она указывает.
     |
     */
 
