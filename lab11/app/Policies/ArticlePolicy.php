@@ -20,6 +20,7 @@ class ArticlePolicy
     /**
      * Обновление новости — только модератор
      */
+    // Политика применяется и к прямому запросу. Скрытие кнопки в Blade само по себе прав не меняет.
     public function update(User $user, Article $article): Response
     {
         return Response::denyWithStatus(403, 'Редактирование новостей доступно только модератору');

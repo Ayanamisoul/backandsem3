@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string('name');
             $table->date('date');
+            // Здесь хранятся имена файлов. Изображения лежат в public/images.
             $table->string('preview_image');
             $table->string('full_image');
             $table->string('shortDesc')->nullable();

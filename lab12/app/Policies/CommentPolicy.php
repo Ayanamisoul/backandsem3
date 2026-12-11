@@ -17,6 +17,7 @@ class CommentPolicy
         return Response::denyWithStatus(403, 'Модерация комментариев доступна только модератору');
     }
 
+    // Для читателя проверяем принадлежность записи. Модератор проходит через Gate::before.
     public function update(User $user, Comment $comment): Response
     {
         return $user->id === $comment->user_id

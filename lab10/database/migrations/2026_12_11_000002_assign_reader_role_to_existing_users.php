@@ -13,6 +13,7 @@ return new class extends Migration
             'updated_at' => now(),
         ]);
 
+        // Назначаем роль только записям без роли. Уже назначенные права сохраняются.
         DB::table('users')->whereNull('role_id')->update([
             'role_id' => DB::table('roles')->where('name', 'reader')->value('id'),
         ]);

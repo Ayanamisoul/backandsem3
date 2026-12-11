@@ -11,6 +11,7 @@ class NewArticleMail extends Mailable
 
     public function build(): self
     {
+        // Класс формирует письмо. Способ доставки задаёт почтовый драйвер.
         return $this->subject('Новая статья: '.$this->article->name)
             ->view('mail.new-article');
     }

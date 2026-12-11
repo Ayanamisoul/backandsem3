@@ -18,6 +18,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias(['article.view' => RecordArticleView::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        // Для маршрутов API ошибки остаются JSON-ответами, в том числе без заголовка Accept.
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),
         );

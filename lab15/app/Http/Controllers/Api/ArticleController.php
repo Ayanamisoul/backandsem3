@@ -29,6 +29,7 @@ class ArticleController extends Controller
     {
         $article = $publisher->publish($request->validated(), $request->user());
 
+        // После создания Location указывает, где клиент может получить новую статью.
         return response()->json($article, 201)->header('Location', route('api.articles.show', $article));
     }
 

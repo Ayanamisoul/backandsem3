@@ -29,6 +29,7 @@ class NewArticleEvent implements ShouldBroadcast
     public function broadcastOn(): array
     {
         return [
+            // Channel — публичный канал. Подписку на него создаёт браузерный Echo.
             new Channel('test'),
         ];
     }
@@ -41,6 +42,7 @@ class NewArticleEvent implements ShouldBroadcast
     public function broadcastWith(): array
     {
         return [
+            // Передаём только поля, которые баннер использует для ссылки и заголовка.
             'article' => $this->article->only(['id', 'name']),
         ];
     }

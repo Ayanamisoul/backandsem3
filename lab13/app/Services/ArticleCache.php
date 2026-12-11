@@ -18,6 +18,7 @@ class ArticleCache
     public function page(Request $request): LengthAwarePaginator
     {
         $page = Paginator::resolveCurrentPage();
+        // Ключ страницы включает версию списка и номер страницы. Результат хранится 10 минут.
         $version = Cache::rememberForever(self::PAGE_VERSION, fn () => Str::uuid()->toString());
 
         $articles = Cache::remember("articles:index:{$version}:{$page}", now()->addMinutes(10), fn () => Article::query()
@@ -25,6 +26,7 @@ class ArticleCache
             ->orderByDesc('id')
             ->paginate(3, page: $page));
 
+        // Ссылки пагинации формируются на адресе текущего запроса.
         return $articles->withPath($request->url());
     }
 
@@ -32,8 +34,10 @@ class ArticleCache
     {
         $id = $article->getKey();
 
+        // Общий замок защищает от одновременного заполнения и сброса кэша карточки.
         return Cache::lock(self::DETAILS_LOCK, 10)->block(5, fn () => Cache::rememberForever(
             "articles:show:{$id}",
+            // В карточку кэшируем только подтверждённые комментарии и нужные поля автора.
             fn () => Article::with('approvedComments.user:id,name')->findOrFail($id),
         ));
     }

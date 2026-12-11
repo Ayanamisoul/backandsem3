@@ -1,3 +1,4 @@
+{{-- Кнопки отображаются по политике. Контроллер независимо проверяет запрос. --}}
 @canany(['update', 'delete'], $comment)
     <div class="comment-actions">
         @can('update', $comment)

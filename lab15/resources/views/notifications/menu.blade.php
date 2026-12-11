@@ -6,6 +6,7 @@
     <details class="notification-menu">
         <summary>Уведомления ({{ $notifications->count() }})</summary>
         <div class="notification-panel">
+            {{-- Клик отправляет POST, потому что открытие уведомления отмечает его прочитанным. --}}
             @forelse ($notifications as $notification)
                 <form method="POST" action="{{ route('notifications.open', $notification->id) }}">
                     @csrf

@@ -12,6 +12,7 @@ class ArticleController extends Controller
      */
     public function index()
     {
+        // Сортируем по дате новости. Порядок задаётся в запросе к БД.
         $articles = Article::orderBy('date', 'desc')->paginate(3);
 
         return view('articles.index', ['articles' => $articles]);

@@ -9,6 +9,7 @@
         <p class="success" role="status">{{ session('status') }}</p>
     @endif
 
+    {{-- В обе формы передаём версию текста. Старое решение не применяется к изменённому комментарию. --}}
     @forelse ($comments as $comment)
         <div class="comment">
             <strong>{{ $comment->user->name }}</strong>

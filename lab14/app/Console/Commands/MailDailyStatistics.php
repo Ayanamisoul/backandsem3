@@ -17,6 +17,7 @@ class MailDailyStatistics extends Command
 
     public function handle(): int
     {
+        // Интервал начинается в полночь и исключает начало следующего дня.
         $start = today();
         $end = $start->copy()->addDay();
 

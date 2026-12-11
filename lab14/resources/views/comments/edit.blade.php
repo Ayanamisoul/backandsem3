@@ -8,6 +8,7 @@
 
     <form class="signin-form" action="{{ route('comments.update', $comment) }}" method="POST">
         @csrf
+        {{-- PATCH меняет текст существующего комментария. CSRF относится к веб-сессии. --}}
         @method('PATCH')
         <div class="form-group">
             <label for="body">Текст комментария</label>

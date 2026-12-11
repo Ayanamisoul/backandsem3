@@ -20,6 +20,7 @@
     @endif
 
     <form action="{{ route('signin') }}" method="POST" class="signin-form">
+        {{-- Laravel сверит этот токен с веб-сессией при отправке формы. --}}
         @csrf
 
         <div class="form-group">

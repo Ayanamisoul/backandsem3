@@ -18,6 +18,7 @@ class ArticleController extends Controller
      */
     public function index()
     {
+        // Сортируем по дате новости. Порядок задаётся в запросе к БД.
         $articles = Article::orderBy('date', 'desc')->paginate(3);
 
         return view('articles.index', ['articles' => $articles]);
@@ -56,6 +57,7 @@ class ArticleController extends Controller
         ]);
 
         $authorId = $request->user()->getKey();
+        // Статья и её уведомления сохраняются вместе. При ошибке записи транзакция откатит оба изменения.
         $article = DB::transaction(function () use ($validated, $authorId): Article {
             $article = Article::create($validated);
 
@@ -69,6 +71,7 @@ class ArticleController extends Controller
         });
 
         // Отправка письма о новой статье через очередь заданий (ЛР10)
+        // Задача и вещание запускаются после завершения транзакции.
         VeryLongJob::dispatch($article);
 
         // Пуш-уведомление пользователей сайта о новой статье (ЛР11)

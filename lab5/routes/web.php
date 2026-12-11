@@ -6,6 +6,7 @@ use App\Http\Controllers\MainController;
 use Illuminate\Support\Facades\Route;
 
 // Главная страница — вызов метода контроллера при входящем запросе
+// Имена маршрутов позволяют собирать ссылки в Blade через route() по имени.
 Route::get('/', [MainController::class, 'index'])->name('home');
 
 // Страница galery — отображение full_image
@@ -23,6 +24,7 @@ Route::get('/contacts', function () {
         ['name' => 'Режим работы', 'value' => 'Пн-Пт, 9:00 - 18:00'],
     ];
 
+    // Ключ contacts становится переменной $contacts в шаблоне.
     return view('contacts', ['contacts' => $contacts]);
 })->name('contacts');
 
@@ -33,4 +35,5 @@ Route::get('/signin', [AuthController::class, 'create'])->name('signin');
 Route::post('/signin', [AuthController::class, 'registration'])->name('signin.submit');
 
 // CRUD новостей (модель Article)
+// Ресурсный маршрут связывает методы HTTP и адреса со стандартными действиями контроллера.
 Route::resource('articles', ArticleController::class);

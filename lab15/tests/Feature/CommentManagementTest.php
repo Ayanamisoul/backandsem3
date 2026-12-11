@@ -28,6 +28,7 @@ class CommentManagementTest extends TestCase
         $comment = Comment::factory()->for($author)
             ->create(['body' => 'Комментарий автора для проверки прав', 'confirmed' => false]);
 
+        // Гость сначала проходит проверку входа. Для другого читателя ниже проверяем отказ в правах.
         $this->get(route('comments.edit', $comment))->assertRedirect(route('login'));
 
         $this->actingAs($otherReader)
@@ -62,6 +63,7 @@ class CommentManagementTest extends TestCase
             ->create(['body' => $original, 'confirmed' => true]);
         $articlePage = route('articles.show', $article);
 
+        // Открываем карточку заранее, чтобы проверить сброс уже заполненного кэша после правки.
         $this->get($articlePage)->assertOk()->assertSee($original);
 
         $this->actingAs($author)

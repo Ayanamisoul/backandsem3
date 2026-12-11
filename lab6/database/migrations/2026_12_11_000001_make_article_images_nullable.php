@@ -10,6 +10,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('articles', function (Blueprint $table): void {
+            // Приводим схему БД в соответствие с формой, в которой изображения необязательны.
             $table->string('preview_image')->nullable()->change();
             $table->string('full_image')->nullable()->change();
         });

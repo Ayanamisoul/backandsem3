@@ -15,6 +15,7 @@ return new class extends Migration
             $table->id();
             $table->morphs('tokenable');
             $table->text('name');
+            // В таблице хранится хеш токена. Исходный токен доступен сразу после выдачи.
             $table->string('token', 64)->unique();
             $table->text('abilities')->nullable();
             $table->timestamp('last_used_at')->nullable();

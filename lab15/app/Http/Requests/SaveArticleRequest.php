@@ -11,6 +11,7 @@ class SaveArticleRequest extends FormRequest
 {
     public function authorize(): Response
     {
+        // При наличии статьи проверяем право редактирования конкретной записи. Иначе проверяем право создания.
         $article = $this->route('article');
 
         return $article
@@ -20,6 +21,7 @@ class SaveArticleRequest extends FormRequest
 
     public function rules(): array
     {
+        // PATCH обновляет переданные поля. PUT и POST проверяют полный набор обязательных полей.
         $presence = $this->isMethod('PATCH') ? 'sometimes|required' : 'required';
 
         return [

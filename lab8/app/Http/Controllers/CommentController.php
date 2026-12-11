@@ -15,6 +15,7 @@ class CommentController extends Controller
     {
         $validated = $this->validateComment($request);
 
+        // Связь подставляет article_id, а идентификатор автора берём из текущего запроса.
         $article->comments()->create([
             'user_id' => $request->user()->id,
             'body'    => $validated['body'],
@@ -25,11 +26,13 @@ class CommentController extends Controller
 
     public function mine(Request $request)
     {
+        // Связь пользователя выбирает его комментарии ко всем статьям.
         $comments = $request->user()->comments()->with('article')->latest('id')->paginate(10);
 
         return view('comments.mine', ['comments' => $comments]);
     }
 
+    // Laravel находит комментарий по параметру маршрута, затем политика проверяет право.
     public function edit(Comment $comment)
     {
         $this->authorize('update', $comment);

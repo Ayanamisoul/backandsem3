@@ -36,6 +36,7 @@ class AuthController extends Controller
         return response()->json([
             'user' => $user,
             'token_type' => 'Bearer',
+            // Клиент получает исходный токен при входе и передаёт его в заголовке Authorization.
             'token' => $user->createToken('api')->plainTextToken,
         ]);
     }

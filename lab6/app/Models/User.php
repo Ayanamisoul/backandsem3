@@ -43,6 +43,7 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
+            // Приведение hashed хеширует пароль при присвоении модели.
             'password' => 'hashed',
         ];
     }

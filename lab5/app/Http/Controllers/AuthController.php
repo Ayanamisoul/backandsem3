@@ -32,6 +32,7 @@ class AuthController extends Controller
             'password.min'      => 'Пароль должен содержать минимум 6 символов',
         ]);
 
+        // В учебный JSON-ответ возвращаем только имя и email из проверенных данных.
         return response()->json([
             'status'  => 'success',
             'message' => 'Регистрация прошла успешно',

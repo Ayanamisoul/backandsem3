@@ -9,6 +9,7 @@
         <p class="success" role="status">{{ session('status') }}</p>
     @endif
 
+    {{-- В личном списке собраны комментарии пользователя к разным статьям. --}}
     @forelse ($comments as $comment)
         <div class="comment">
             <a href="{{ route('articles.show', $comment->article_id) }}">{{ $comment->article->name }}</a>

@@ -32,6 +32,7 @@ class AppServiceProvider extends ServiceProvider
         // Хук шлюза: проверяется прежде остальных проверок.
         // Модератору доступны любые действия.
         Gate::before(function ($user, $ability) {
+            // Для остальных пользователей хук ничего не возвращает, и Laravel переходит к политике.
             if ($user->role?->name === 'moderator') {
                 return true;
             }

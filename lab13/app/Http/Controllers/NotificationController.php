@@ -10,6 +10,7 @@ class NotificationController extends Controller
 {
     public function __invoke(Request $request, string $notification): RedirectResponse
     {
+        // Ищем уведомление среди записей вошедшего пользователя, поэтому чужой ID не откроет запись.
         $notification = $request->user()->notifications()->findOrFail($notification);
         $article = Article::find($notification->data['article_id']);
         $notification->markAsRead();

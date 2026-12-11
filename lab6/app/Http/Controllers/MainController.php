@@ -9,6 +9,7 @@ class MainController extends Controller
      */
     public function index()
     {
+        // public_path() строит путь от каталога public. Второй аргумент json_decode даёт массив.
         $json = file_get_contents(public_path('articles.json'));
         $articles = json_decode($json, true);
 
@@ -23,6 +24,7 @@ class MainController extends Controller
         $json = file_get_contents(public_path('articles.json'));
         $articles = json_decode($json, true);
 
+        // В этой галерее параметр маршрута — индекс записи в JSON.
         if (!isset($articles[$id])) {
             abort(404);
         }

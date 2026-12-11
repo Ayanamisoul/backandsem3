@@ -17,6 +17,7 @@
 
     <form class="signin-form" action="{{ route('articles.update', $article->id) }}" method="POST">
         @csrf
+        {{-- Форма отправляет POST, а поле _method указывает Laravel обработать его как PUT. --}}
         @method('PUT')
         <div class="form-group">
             <label for="name">Заголовок</label>

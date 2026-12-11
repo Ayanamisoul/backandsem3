@@ -8,6 +8,7 @@ use App\Http\Controllers\NotificationController;
 use Illuminate\Support\Facades\Route;
 
 // Главная страница — вызов метода контроллера при входящем запросе
+// Имена маршрутов позволяют собирать ссылки в Blade через route() по имени.
 Route::get('/', [MainController::class, 'index'])->name('home');
 
 // Страница galery — отображение full_image
@@ -25,6 +26,7 @@ Route::get('/contacts', function () {
         ['name' => 'Режим работы', 'value' => 'Пн-Пт, 9:00 - 18:00'],
     ];
 
+    // Ключ contacts становится переменной $contacts в шаблоне.
     return view('contacts', ['contacts' => $contacts]);
 })->name('contacts');
 
@@ -38,6 +40,7 @@ Route::post('/login', [AuthController::class, 'login'])->name('login.submit');
 Route::get('/articles', [ArticleController::class, 'index'])->name('articles.index');
 
 // CRUD новостей — только для авторизованных пользователей (Sanctum)
+// Для изменения статей требуется вход. Чтение вынесено в публичные маршруты.
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/articles/create', [ArticleController::class, 'create'])->name('articles.create');
     Route::post('/articles', [ArticleController::class, 'store'])->name('articles.store');

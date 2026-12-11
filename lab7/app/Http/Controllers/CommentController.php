@@ -15,6 +15,7 @@ class CommentController extends Controller
     {
         $validated = $this->validateComment($request);
 
+        // Связь подставляет article_id, а идентификатор автора берём из текущего запроса.
         $article->comments()->create([
             'user_id' => $request->user()->id,
             'body'    => $validated['body'],
@@ -23,6 +24,7 @@ class CommentController extends Controller
         return redirect()->route('articles.show', $article->id);
     }
 
+    // Laravel находит комментарий по параметру маршрута, затем политика проверяет право.
     public function edit(Comment $comment)
     {
         $this->authorize('update', $comment);

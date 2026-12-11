@@ -77,6 +77,7 @@ class AuthController extends Controller
 
         // Аутентификация пользователя + присвоение токена аутентификации
         Auth::login($user);
+        // Вход в веб-версию держится на cookie сессии. Токен сохраняем в сессии для отзыва при выходе.
         $token = $user->createToken('auth_token')->plainTextToken;
         $request->session()->put('auth_token', $token);
         $request->session()->regenerateToken();
@@ -92,6 +93,7 @@ class AuthController extends Controller
     {
         $user = $request->user();
         $sessionToken = $request->session()->get('auth_token');
+        // При выходе удаляем токен этой сессии. Для Bearer-запроса используем предъявленный токен.
         $token = $sessionToken
             ? PersonalAccessToken::findToken($sessionToken)
             : $user->currentAccessToken();
@@ -100,6 +102,7 @@ class AuthController extends Controller
             $user->tokens()->whereKey($token->getKey())->delete();
         }
 
+        // Завершаем веб-сессию и меняем CSRF-токен, чтобы старые формы больше не проходили проверку.
         Auth::guard('web')->logout();
 
         $request->session()->invalidate();

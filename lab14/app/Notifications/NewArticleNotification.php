@@ -11,6 +11,7 @@ class NewArticleNotification extends Notification
 
     public function via(object $notifiable): array
     {
+        // Храним уведомление в БД, чтобы читатель увидел его при следующем входе.
         return ['database'];
     }
 

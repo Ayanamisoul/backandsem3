@@ -16,11 +16,13 @@ class ArticlePublisher
 
     public function publish(array $attributes, User $author): Article
     {
+        // Веб-контроллер и API используют одну публикацию, включая запись уведомлений.
         $article = DB::transaction(function () use ($attributes, $author): Article {
             $article = Article::create($attributes);
 
             User::whereRelation('role', 'name', 'reader')
                 ->whereKeyNot($author->getKey())
+                // Читаем получателей порциями, чтобы не загружать всех читателей сразу.
                 ->chunkById(100, function ($readers) use ($article): void {
                     Notification::send($readers, new NewArticleNotification($article));
                 });
@@ -28,6 +30,7 @@ class ArticlePublisher
             return $article;
         });
 
+        // Сбрасываем список и запускаем очередь и вещание после фиксации данных.
         $this->cache->forgetPages();
         VeryLongJob::dispatch($article);
         NewArticleEvent::dispatch($article);

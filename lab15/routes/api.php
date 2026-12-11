@@ -5,6 +5,7 @@ use App\Http\Controllers\Api\AuthController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
+// Laravel добавляет этим маршрутам префикс /api при загрузке routes/api.php.
 Route::post('/register', [AuthController::class, 'register']);
 Route::post('/login', [AuthController::class, 'login']);
 
@@ -12,6 +13,7 @@ Route::get('/articles', [ArticleController::class, 'index'])->name('api.articles
 Route::get('/articles/{article}', [ArticleController::class, 'show'])
     ->whereNumber('article')->middleware('article.view')->name('api.articles.show');
 
+// Sanctum определяет пользователя. Права на конкретную статью проверяет политика.
 Route::middleware('auth:sanctum')->group(function (): void {
     Route::get('/user', fn (Request $request) => response()->json($request->user()));
     Route::post('/logout', [AuthController::class, 'logout']);

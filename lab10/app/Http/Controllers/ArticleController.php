@@ -13,6 +13,7 @@ class ArticleController extends Controller
      */
     public function index()
     {
+        // Сортируем по дате новости. Порядок задаётся в запросе к БД.
         $articles = Article::orderBy('date', 'desc')->paginate(3);
 
         return view('articles.index', ['articles' => $articles]);
@@ -53,6 +54,7 @@ class ArticleController extends Controller
         $article = Article::create($validated);
 
         // Отправка письма о новой статье через очередь заданий (ЛР10)
+        // После записи статьи контроллер ставит письмо в очередь и возвращает ответ.
         VeryLongJob::dispatch($article);
 
         return redirect()->route('articles.index');

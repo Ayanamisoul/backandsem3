@@ -16,6 +16,7 @@ class CommentController extends Controller
     {
         $this->authorize('moderate', Comment::class);
 
+        // Сразу загружаем автора и статью для списка, чтобы шаблон не запрашивал их для каждой записи.
         $comments = Comment::with(['user', 'article'])
             ->where('confirmed', false)
             ->latest()
@@ -32,6 +33,7 @@ class CommentController extends Controller
     {
         $validated = $this->validateComment($request);
 
+        // Связь подставляет article_id, а идентификатор автора берём из текущего запроса.
         $article->comments()->create([
             'user_id'   => $request->user()->id,
             'body'      => $validated['body'],
@@ -75,11 +77,13 @@ class CommentController extends Controller
 
     public function mine(Request $request)
     {
+        // Личный список включает и опубликованные записи, и ожидающие модерации.
         $comments = $request->user()->comments()->with('article')->latest('id')->paginate(10);
 
         return view('comments.mine', ['comments' => $comments]);
     }
 
+    // Laravel находит комментарий по параметру маршрута, затем политика проверяет право.
     public function edit(Comment $comment)
     {
         $this->authorize('update', $comment);
@@ -93,6 +97,7 @@ class CommentController extends Controller
         $validated = $this->validateComment($request);
 
         $redirect = redirect()->route('articles.show', $comment->article_id);
+        // Повторное сохранение того же текста оставляет прежний статус модерации.
         if ($comment->body === $validated['body']) {
             return $redirect->with('status', 'Текст комментария остался прежним.');
         }
@@ -121,11 +126,13 @@ class CommentController extends Controller
 
     private function pendingVersion(Request $request, Comment $comment): ?Builder
     {
+        // Хеш связывает решение модератора с текстом, который он видел в форме.
         $revision = hash('sha256', $comment->body);
         if ($request->input('revision', $revision) !== $revision) {
             return null;
         }
 
+        // Проверяем статус и текст в запросе записи, чтобы решение не затронуло уже изменённую версию.
         return Comment::whereKey($comment->id)
             ->where('confirmed', false)
             ->where('body', $comment->body);

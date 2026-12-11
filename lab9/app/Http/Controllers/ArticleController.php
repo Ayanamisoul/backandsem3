@@ -15,6 +15,7 @@ class ArticleController extends Controller
      */
     public function index()
     {
+        // Сортируем по дате новости. Порядок задаётся в запросе к БД.
         $articles = Article::orderBy('date', 'desc')->paginate(3);
 
         return view('articles.index', ['articles' => $articles]);
@@ -55,6 +56,7 @@ class ArticleController extends Controller
         $article = Article::create($validated);
 
         // Отправка письма модератору после сохранения новой статьи в БД
+        // Каждому модератору отправляется отдельное письмо на его адрес.
         foreach (User::whereRelation('role', 'name', 'moderator')->pluck('email') as $email) {
             Mail::to($email)->send(new NewArticleMail($article));
         }

@@ -18,6 +18,7 @@
         created() {
             // Слушатель Laravel Echo: канал вещания 'test', событие NewArticleEvent
             window.Echo?.channel('test').listen('NewArticleEvent', (payload) => {
+                // При изменении реактивных данных Vue показывает баннер без перезагрузки.
                 this.article = payload.article;
             });
         },
