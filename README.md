@@ -16,37 +16,45 @@
 | `lab8` | ЛР8 | Письмо модератору о новой статье (SMTP mail.ru, Mailable) |
 | `lab9` | ЛР9 | Модерация комментариев: поле `confirmed`, интерфейс «принять/отклонить» |
 | `lab10` | ЛР10 | Очередь: `VeryLongJob` на database-драйвере отправляет письмо |
-| `lab11` | ЛР11 | Пуш-уведомления: событие `NewArticleEvent`, Pusher + Laravel Echo + Vue |
+| `lab11` | ЛР11 | Широковещание через Pusher, Laravel Echo и Vue |
+| `lab12` | ЛР12 | Уведомления читателей в БД и меню непрочитанных |
+| `lab13` | ЛР13 | Кэширование страниц списка, статей и комментариев |
+| `lab14` | ЛР14 | Учёт просмотров и рассылка статистики по расписанию |
+| `lab15` | ЛР15 | REST API для аутентификации и CRUD статей |
 
-## Как запустить любую лабораторию
+## Запуск из свежего клона
 
-```bash
+Нужны PHP 8.2 или новее с расширением PDO SQLite и Composer с поддержкой ZIP (расширение PHP или утилита unzip/7z). Для ЛР11–15 также нужен Node.js 20.19+ или 22.12+ с npm.
+
+Перейдите в папку выбранной работы и выполните команды. Они подходят для PowerShell и bash.
+
+```text
 cd labN
 composer install
-cp .env.example .env          # для простоты можно использовать sqlite
+php -r "file_exists('.env') || copy('.env.example', '.env');"
 php artisan key:generate
-touch database/database.sqlite   # если DB_CONNECTION=sqlite
+php -r "file_exists('database/database.sqlite') || touch('database/database.sqlite');"
 php artisan migrate --seed
-php artisan serve
 ```
 
-Открыть `http://127.0.0.1:8000`.
+В ЛР11–15 соберите фронтенд перед запуском:
 
-### Тестовые пользователи (lab7 и далее)
+```text
+npm ci
+npm run build
+```
 
-| Роль | Email | Пароль |
-|------|-------|--------|
+Запустите `php artisan serve` и откройте `http://127.0.0.1:8000`. Для ЛР6–15 форма входа находится на `/login`.
+
+| Роль | Email для ЛР7–15 | Пароль |
+|---|---|---|
 | Модератор | `moderator@example.com` | `password` |
 | Читатель | `reader@example.com` | `password` |
 
-### Что настроить руками
+### Очередь, почта, Pusher и планировщик
 
-- **lab8, lab10** — в `.env` вписать `MAIL_USERNAME` (свой ящик mail.ru) и
-  `MAIL_PASSWORD` («пароль для доверенных приложений» из настроек ящика).
-  Для проверки без реальной почты: `MAIL_MAILER=log` — письмо пишется в
-  `storage/logs/laravel.log`.
-- **lab11** — в `.env` вписать ключи Pusher (`PUSHER_APP_ID/KEY/SECRET`,
-  `VITE_PUSHER_APP_KEY`, кластер `eu`) и пересобрать фронт `npm run build`.
-  Для офлайн-проверки: `BROADCAST_CONNECTION=log` — событие пишется в лог.
-- **lab10, lab11** — очередь: `php artisan queue:work` (письмо и broadcast
-  уходят через очередь).
+- В ЛР10–15 запустите `php artisan queue:work` в отдельном терминале. В исходной конфигурации письма и события записываются в `storage/logs/laravel.log`.
+- Для SMTP в ЛР8–15 установите `MAIL_MAILER=smtp`, укажите `MAIL_USERNAME`, пароль приложения в `MAIL_PASSWORD` и разрешённый SMTP-провайдером адрес в `MAIL_FROM_ADDRESS`. Получатели определяются по роли модератора. Для доставки используйте адрес реального модератора в базе.
+- Для Pusher в ЛР11–15 установите `BROADCAST_CONNECTION=pusher` и заполните `PUSHER_APP_ID`, `PUSHER_APP_KEY`, `PUSHER_APP_SECRET` и `PUSHER_APP_CLUSTER`. Повторно выполните `npm run build` и перезапустите воркер.
+- В ЛР14–15 команда `php artisan schedule:run` запускает запланированную рассылку. Для непрерывной локальной демонстрации используйте `php artisan schedule:work`.
+- Маршруты и форматы запросов описаны в [README ЛР15](lab15/README.md).

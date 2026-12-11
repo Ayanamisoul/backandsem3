@@ -1,0 +1,56 @@
+<?php
+
+namespace App\Services;
+
+use App\Models\Article;
+use Illuminate\Http\Request;
+use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Pagination\Paginator;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Str;
+
+class ArticleCache
+{
+    private const PAGE_VERSION = 'articles:page-version';
+
+    private const DETAILS_LOCK = 'articles:details-lock';
+
+    public function page(Request $request): LengthAwarePaginator
+    {
+        $page = Paginator::resolveCurrentPage();
+        $version = Cache::rememberForever(self::PAGE_VERSION, fn () => Str::uuid()->toString());
+
+        $articles = Cache::remember("articles:index:{$version}:{$page}", now()->addMinutes(10), fn () => Article::query()
+            ->orderByDesc('date')
+            ->orderByDesc('id')
+            ->paginate(3, page: $page));
+
+        return $articles->withPath($request->url());
+    }
+
+    public function details(Article $article): Article
+    {
+        $id = $article->getKey();
+
+        return Cache::lock(self::DETAILS_LOCK, 10)->block(5, fn () => Cache::rememberForever(
+            "articles:show:{$id}",
+            fn () => Article::with('approvedComments.user:id,name')->findOrFail($id),
+        ));
+    }
+
+    public function forgetPages(): void
+    {
+        // A new namespace invalidates every page. Unreferenced keys expire naturally.
+        Cache::forget(self::PAGE_VERSION);
+    }
+
+    public function forgetDetails(int $id): void
+    {
+        Cache::lock(self::DETAILS_LOCK, 10)->block(5, fn () => Cache::forget("articles:show:{$id}"));
+    }
+
+    public function flush(): void
+    {
+        Cache::lock(self::DETAILS_LOCK, 10)->block(5, fn () => Cache::flush());
+    }
+}

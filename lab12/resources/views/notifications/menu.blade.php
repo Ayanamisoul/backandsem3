@@ -1,0 +1,19 @@
+@php
+    $notifications = auth()->user()->unreadNotifications()->get();
+@endphp
+
+<li>
+    <details class="notification-menu">
+        <summary>Уведомления ({{ $notifications->count() }})</summary>
+        <div class="notification-panel">
+            @forelse ($notifications as $notification)
+                <form method="POST" action="{{ route('notifications.open', $notification->id) }}">
+                    @csrf
+                    <button type="submit">{{ $notification->data['name'] }}</button>
+                </form>
+            @empty
+                <p>Нет непрочитанных уведомлений.</p>
+            @endforelse
+        </div>
+    </details>
+</li>
