@@ -30,7 +30,9 @@
                     <td>{{ $article->date }}</td>
                     <td>
                         @if ($article->preview_image)
-                            <img src="{{ asset('images/' . $article->preview_image) }}" alt="{{ $article->name }}" width="150">
+                            <a href="{{ route('articles.show', $article) }}">
+                                <img src="{{ asset('images/' . $article->preview_image) }}" alt="{{ $article->name }}" width="150">
+                            </a>
                         @endif
                     </td>
                     <td><a href="{{ route('articles.show', $article->id) }}">{{ $article->name }}</a></td>

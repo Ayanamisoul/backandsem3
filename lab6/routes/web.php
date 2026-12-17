@@ -46,7 +46,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/articles/create', [ArticleController::class, 'create'])->name('articles.create');
     Route::post('/articles', [ArticleController::class, 'store'])->name('articles.store');
     Route::get('/articles/{article}/edit', [ArticleController::class, 'edit'])->name('articles.edit')->whereNumber('article');
-    Route::put('/articles/{article}', [ArticleController::class, 'update'])->name('articles.update')->whereNumber('article');
+    // Сохраняем оба метода обновления из ресурсного маршрута ЛР5.
+    Route::match(['PUT', 'PATCH'], '/articles/{article}', [ArticleController::class, 'update'])->name('articles.update')->whereNumber('article');
     Route::delete('/articles/{article}', [ArticleController::class, 'destroy'])->name('articles.destroy')->whereNumber('article');
 
     // Выход: удаление токена, аннулирование сессии, обновление csrf

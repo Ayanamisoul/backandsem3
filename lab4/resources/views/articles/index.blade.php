@@ -20,7 +20,10 @@
                     <td>{{ $article->id }}</td>
                     <td>{{ $article->date }}</td>
                     <td>
-                        <img src="{{ asset('images/' . $article->preview_image) }}" alt="{{ $article->name }}" width="150">
+                        {{-- Для новости из БД открываем её полное изображение. --}}
+                        <a href="{{ asset('images/' . $article->full_image) }}">
+                            <img src="{{ asset('images/' . $article->preview_image) }}" alt="{{ $article->name }}" width="150">
+                        </a>
                     </td>
                     <td>{{ $article->name }}</td>
                     <td>{{ $article->shortDesc }}</td>
