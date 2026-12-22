@@ -48,18 +48,33 @@ class LabContinuityTest extends TestCase
         $this->assertDatabaseMissing('users', ['email' => 'student@example.test']);
     }
 
-    public function test_database_news_preview_opens_the_full_image(): void
+    public function test_database_news_title_and_preview_open_an_article_with_the_full_image(): void
     {
-        Article::factory()->create([
+        $article = Article::factory()->create([
+            'name' => 'Database news title',
             'preview_image' => 'preview.jpg',
             'full_image' => 'full.jpeg',
+            'desc' => 'Full article text',
         ]);
+        $articleUrl = url('/articles/'.$article->id);
 
         $this->get(route('articles'))
             ->assertOk()
             ->assertSeeInOrder([
-                'href="'.asset('images/full.jpeg').'"',
+                'href="'.$articleUrl.'"',
                 'src="'.asset('images/preview.jpg').'"',
+                'href="'.$articleUrl.'"',
+                '>Database news title</a>',
             ], false);
+
+        $this->get($articleUrl)
+            ->assertOk()
+            ->assertSee($article->name)
+            ->assertSee($article->desc)
+            ->assertSee('href="'.asset('images/full.jpeg').'"', false)
+            ->assertSee('src="'.asset('images/full.jpeg').'"', false)
+            ->assertSee('href="'.route('articles').'"', false);
+
+        $this->get('/articles/'.($article->id + 1))->assertNotFound();
     }
 }

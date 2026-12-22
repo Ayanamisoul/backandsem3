@@ -17,4 +17,10 @@ class ArticleController extends Controller
 
         return view('articles.index', ['articles' => $articles]);
     }
+
+    // Laravel загружает статью по ID из маршрута и возвращает 404, если записи нет.
+    public function show(Article $article)
+    {
+        return view('articles.show', ['article' => $article]);
+    }
 }

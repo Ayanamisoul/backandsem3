@@ -38,3 +38,6 @@ Route::post('/signin', [AuthController::class, 'registration'])->name('signin.su
 
 // Список новостей из БД (модель Article)
 Route::get('/articles', [ArticleController::class, 'index'])->name('articles');
+
+Route::get('/articles/{article}', [ArticleController::class, 'show'])
+    ->whereNumber('article')->name('articles.show');
