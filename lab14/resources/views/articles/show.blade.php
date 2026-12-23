@@ -8,7 +8,10 @@
     <p><em>{{ $article->date }}</em></p>
 
     @if ($article->full_image)
-        <img src="{{ asset('images/' . $article->full_image) }}" alt="{{ $article->name }}" style="max-width: 500px;">
+        {{-- По клику можно открыть изображение в исходном размере. --}}
+        <a href="{{ asset('images/' . $article->full_image) }}">
+            <img src="{{ asset('images/' . $article->full_image) }}" alt="{{ $article->name }}" style="max-width: min(100%, 500px);">
+        </a>
     @endif
 
     <h2>Краткое описание</h2>

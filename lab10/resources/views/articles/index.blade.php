@@ -7,6 +7,13 @@
 
     @can('create', App\Models\Article::class)
         <a class="btn" href="{{ route('articles.create') }}">Создать новость</a>
+    @else
+        <p>
+            Управлять новостями может модератор.
+            @guest
+                <a href="{{ route('login') }}">Войти для управления новостями</a>
+            @endguest
+        </p>
     @endcan
 
     <table class="articles-table">
@@ -21,7 +28,7 @@
             </tr>
         </thead>
         <tbody>
-            @foreach($articles as $article)
+            @forelse($articles as $article)
                 <tr>
                     <td>{{ $article->id }}</td>
                     <td>{{ $article->date }}</td>
@@ -47,7 +54,16 @@
                         @endcan
                     </td>
                 </tr>
-            @endforeach
+            @empty
+                <tr>
+                    <td colspan="6">
+                        Новостей пока нет.
+                        @if (app()->isLocal())
+                            Для загрузки учебных данных выполните <code>php artisan db:seed</code>.
+                        @endif
+                    </td>
+                </tr>
+            @endforelse
         </tbody>
     </table>
 

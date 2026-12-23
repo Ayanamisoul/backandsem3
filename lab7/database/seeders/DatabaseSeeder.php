@@ -6,51 +6,49 @@ use App\Models\Article;
 use App\Models\Comment;
 use App\Models\Role;
 use App\Models\User;
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class DatabaseSeeder extends Seeder
 {
-    /**
-     * Заполнить базу тестовыми данными.
-     */
     public function run(): void
     {
-        // Заполнение таблицы ролей с помощью seeder
-        $this->call(RoleSeeder::class);
+        DB::transaction(function (): void {
+            $this->call(RoleSeeder::class);
 
-        $moderatorRole = Role::where('name', 'moderator')->first();
-        $readerRole = Role::where('name', 'reader')->first();
+            $moderator = Role::where('name', 'moderator')->firstOrFail();
+            $reader = Role::where('name', 'reader')->firstOrFail();
 
-        // Модератор
-        $moderator = User::factory()->create([
-            'name'     => 'Модератор',
-            'email'    => 'moderator@example.com',
-            'password' => 'password',
-            'role_id'  => $moderatorRole->id,
-        ]);
+            // Создаём недостающие учебные аккаунты, сохраняя данные существующих пользователей.
+            User::firstOrCreate(
+                ['email' => 'moderator@example.com'],
+                ['name' => 'Модератор', 'password' => 'password', 'role_id' => $moderator->id],
+            );
 
-        // Читатели
-        $reader1 = User::factory()->create([
-            'name'    => 'Читатель 1',
-            'email'   => 'reader@example.com',
-            'password' => 'password',
-            'role_id' => $readerRole->id,
-        ]);
+            $demoReader = User::firstOrCreate(
+                ['email' => 'reader@example.com'],
+                ['name' => 'Читатель 1', 'password' => 'password', 'role_id' => $reader->id],
+            );
 
-        User::factory(2)->create(['role_id' => $readerRole->id]);
+            if ($demoReader->wasRecentlyCreated) {
+                User::factory(2)->create(['role_id' => $reader->id]);
+            }
 
-        // Новости
-        $articles = Article::factory(10)->create();
+            // Учебные статьи и их комментарии добавляем только к пустому списку.
+            if (Article::query()->exists()) {
+                return;
+            }
 
-        // Комментарии читателя к первым двум новостям
-        Comment::factory(3)->create([
-            'article_id' => $articles[0]->id,
-            'user_id'    => $reader1->id,
-        ]);
-        Comment::factory(2)->create([
-            'article_id' => $articles[1]->id,
-            'user_id'    => $reader1->id,
-        ]);
+            $articles = Article::factory(10)->create();
+
+            Comment::factory(3)->create([
+                'article_id' => $articles[0]->id,
+                'user_id' => $demoReader->id,
+            ]);
+            Comment::factory(2)->create([
+                'article_id' => $articles[1]->id,
+                'user_id' => $demoReader->id,
+            ]);
+        });
     }
 }

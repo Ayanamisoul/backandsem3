@@ -19,7 +19,7 @@
             </tr>
         </thead>
         <tbody>
-            @foreach($articles as $article)
+            @forelse($articles as $article)
                 <tr>
                     <td>{{ $article->id }}</td>
                     <td>{{ $article->date }}</td>
@@ -41,7 +41,16 @@
                         </form>
                     </td>
                 </tr>
-            @endforeach
+            @empty
+                <tr>
+                    <td colspan="6">
+                        Новостей пока нет.
+                        @if (app()->isLocal())
+                            Для загрузки учебных данных выполните <code>php artisan db:seed</code>.
+                        @endif
+                    </td>
+                </tr>
+            @endforelse
         </tbody>
     </table>
 

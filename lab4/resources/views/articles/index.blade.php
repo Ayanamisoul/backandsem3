@@ -15,7 +15,7 @@
             </tr>
         </thead>
         <tbody>
-            @foreach($articles as $article)
+            @forelse($articles as $article)
                 <tr>
                     <td>{{ $article->id }}</td>
                     <td>{{ $article->date }}</td>
@@ -27,7 +27,16 @@
                     <td><a href="{{ route('articles.show', $article) }}">{{ $article->name }}</a></td>
                     <td>{{ $article->shortDesc }}</td>
                 </tr>
-            @endforeach
+            @empty
+                <tr>
+                    <td colspan="5">
+                        Новостей пока нет.
+                        @if (app()->isLocal())
+                            Для загрузки учебных данных выполните <code>php artisan db:seed</code>.
+                        @endif
+                    </td>
+                </tr>
+            @endforelse
         </tbody>
     </table>
 @endsection

@@ -4,25 +4,23 @@ namespace Database\Seeders;
 
 use App\Models\Article;
 use App\Models\User;
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
 class DatabaseSeeder extends Seeder
 {
-    /**
-     * Заполнить базу тестовыми данными.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
+        DB::transaction(function (): void {
+            User::firstOrCreate(
+                ['email' => 'test@example.com'],
+                ['name' => 'Test User', 'password' => 'password'],
+            );
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
-
-        // Наполнение таблицы новостей фэйковыми данными через фабрику
-        // Фабрика генерирует данные, а create() сохраняет десять записей в БД.
-        Article::factory(10)->create();
+            // При повторном запуске оставляем существующие статьи.
+            if (Article::query()->doesntExist()) {
+                Article::factory(10)->create();
+            }
+        });
     }
 }
