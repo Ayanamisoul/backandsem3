@@ -4,23 +4,25 @@
 Каждая лаборатория — отдельная папка `labN`, содержащая полный проект. Лаборатории
 кумулятивные: `labN+1` развивается из `labN`.
 
-| Папка | Лаборатория | Что сделано |
+## Лабораторные работы 1–15
+
+| Папка на GitHub | Задание в Moodle | Что сделано |
 |-------|-------------|-------------|
-| `lab1` | ЛР1 | Маршрутизатор и шаблонизатор Blade: layout, страницы «Главная», «О нас», «Контакты» |
-| `lab2` | ЛР2 | Контроллер `MainController`: главная из JSON-файла, галерея с `full_image` |
-| `lab3` | ЛР3 | Форма регистрации с CSRF, `AuthController` (create/registration), валидация, JSON-ответ |
-| `lab4` | ЛР4 | Модель `Article`, миграция, фабрика (faker), seeder, список и карточка новости из БД |
-| `lab5` | ЛР5 | Пагинация и полный CRUD новостей с валидацией |
-| `lab6` | ЛР6 | Регистрация/вход/выход через Sanctum-токены, защита `auth:sanctum` |
-| `lab7` | ЛР7 | Роли модератор/читатель, шлюз (`Gate::before`), политики статей и комментариев |
-| `lab8` | ЛР8 | Письмо модератору о новой статье (SMTP mail.ru, Mailable) |
-| `lab9` | ЛР9 | Модерация комментариев: поле `confirmed`, интерфейс «принять/отклонить» |
-| `lab10` | ЛР10 | Очередь: `VeryLongJob` на database-драйвере отправляет письмо |
-| `lab11` | ЛР11 | Широковещание через Pusher, Laravel Echo и Vue |
-| `lab12` | ЛР12 | Уведомления читателей в БД и меню непрочитанных |
-| `lab13` | ЛР13 | Кэширование страниц списка, статей и комментариев |
-| `lab14` | ЛР14 | Учёт просмотров и рассылка статистики по расписанию |
-| `lab15` | ЛР15 | REST API для аутентификации и CRUD статей |
+| [lab1](lab1/) | [ЛР1](https://online.mospolytech.ru/mod/assign/view.php?id=389119) | Маршрутизатор и шаблонизатор Blade: layout, страницы «Главная», «О нас», «Контакты» |
+| [lab2](lab2/) | [ЛР2](https://online.mospolytech.ru/mod/assign/view.php?id=389141) | Контроллер `MainController`: главная из JSON-файла, галерея с `full_image` |
+| [lab3](lab3/) | [ЛР3](https://online.mospolytech.ru/mod/assign/view.php?id=389144) | Форма регистрации с CSRF, `AuthController` (create/registration), валидация, JSON-ответ |
+| [lab4](lab4/) | [ЛР4](https://online.mospolytech.ru/mod/assign/view.php?id=389145) | Модель `Article`, миграция, фабрика (faker), seeder, список и карточка новости из БД |
+| [lab5](lab5/) | [ЛР5](https://online.mospolytech.ru/mod/assign/view.php?id=389146) | Пагинация и полный CRUD новостей с валидацией |
+| [lab6](lab6/) | [ЛР6](https://online.mospolytech.ru/mod/assign/view.php?id=389147) | Регистрация/вход/выход через Sanctum-токены, защита `auth:sanctum` |
+| [lab7](lab7/) | [ЛР7](https://online.mospolytech.ru/mod/assign/view.php?id=389150) | Роли модератор/читатель, шлюз (`Gate::before`), политики статей и комментариев |
+| [lab8](lab8/) | [ЛР8](https://online.mospolytech.ru/mod/assign/view.php?id=389155) | Письмо модератору о новой статье (SMTP mail.ru, Mailable) |
+| [lab9](lab9/) | [ЛР9](https://online.mospolytech.ru/mod/assign/view.php?id=533997) | Модерация комментариев: поле `confirmed`, интерфейс «принять/отклонить» |
+| [lab10](lab10/) | [ЛР10](https://online.mospolytech.ru/mod/assign/view.php?id=389157) | Очередь: `VeryLongJob` на database-драйвере отправляет письмо |
+| [lab11](lab11/) | [ЛР11](https://online.mospolytech.ru/mod/assign/view.php?id=533998) | Широковещание через Pusher, Laravel Echo и Vue |
+| [lab12](lab12/) | [ЛР12](https://online.mospolytech.ru/mod/assign/view.php?id=533999) | Уведомления читателей в БД и меню непрочитанных |
+| [lab13](lab13/) | [ЛР13](https://online.mospolytech.ru/mod/assign/view.php?id=534025) | Кэширование страниц списка, статей и комментариев |
+| [lab14](lab14/) | [ЛР14](https://online.mospolytech.ru/mod/assign/view.php?id=534028) | Учёт просмотров и рассылка статистики по расписанию |
+| [lab15](lab15/) | [ЛР15](https://online.mospolytech.ru/mod/assign/view.php?id=389159) | REST API для аутентификации и CRUD статей |
 
 ## Домашние задания по комментариям
 
