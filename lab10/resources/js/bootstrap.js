@@ -1,3 +1,4 @@
+// Подключает Axios и настраивает заголовок X-Requested-With для запросов из браузера.
 import axios from 'axios';
 window.axios = axios;
 

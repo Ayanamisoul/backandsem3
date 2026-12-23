@@ -1,3 +1,4 @@
+<!-- Описывает регистрацию, вход, выход и защиту маршрутов Sanctum. -->
 # ЛР6 — Регистрация и авторизация через Sanctum
 
 Blade. Route. Controller. Request. Validate. CSRF. Auth. Sanctum.

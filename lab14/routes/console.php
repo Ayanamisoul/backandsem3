@@ -1,4 +1,5 @@
 <?php
+// Регистрирует консольные команды и запускает stats:mail по расписанию каждую минуту.
 
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;

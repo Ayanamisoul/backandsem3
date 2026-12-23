@@ -1,4 +1,5 @@
 <?php
+// Настраивает каналы журналов и путь к локальному файлу storage/logs/laravel.log.
 
 use Monolog\Handler\NullHandler;
 use Monolog\Handler\StreamHandler;

@@ -1,4 +1,5 @@
 <?php
+// Подключает веб-маршруты статей, комментариев и уведомлений. Карточка использует посредник записи просмотров.
 
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\AuthController;

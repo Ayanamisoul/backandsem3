@@ -1,4 +1,5 @@
 <?php
+// Подключает страницы и защищённые операции со статьями и комментариями. Права проверяют политики.
 
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\AuthController;

@@ -1,4 +1,5 @@
 <?php
+// Готовит уведомление для таблицы notifications с идентификатором статьи и заголовком.
 
 namespace App\Notifications;
 

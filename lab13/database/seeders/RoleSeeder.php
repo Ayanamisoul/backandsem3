@@ -1,4 +1,5 @@
 <?php
+// Добавляет роли moderator и reader, повторно используя существующие записи.
 
 namespace Database\Seeders;
 

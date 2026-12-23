@@ -1,4 +1,5 @@
 <?php
+// Связывает главную, галерею и регистрацию с обработчиками. Ресурсный маршрут открывает CRUD статей.
 
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\AuthController;

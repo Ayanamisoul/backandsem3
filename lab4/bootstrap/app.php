@@ -1,4 +1,5 @@
 <?php
+// Собирает приложение Laravel и подключает веб-маршруты, консольные команды и проверку доступности.
 
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;

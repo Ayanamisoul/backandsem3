@@ -1,4 +1,5 @@
 <?php
+// Создаёт таблицы ожидающих задач, пакетных задач и неудачных выполнений.
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;

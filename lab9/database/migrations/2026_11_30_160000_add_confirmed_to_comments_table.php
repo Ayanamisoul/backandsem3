@@ -1,4 +1,5 @@
 <?php
+// Добавляет флаг модерации. Комментарии из прежней версии остаются опубликованными.
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;

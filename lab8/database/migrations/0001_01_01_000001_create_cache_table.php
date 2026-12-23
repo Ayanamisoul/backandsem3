@@ -1,4 +1,5 @@
 <?php
+// Создаёт таблицы cache и cache_locks для хранения значений и блокировок.
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;

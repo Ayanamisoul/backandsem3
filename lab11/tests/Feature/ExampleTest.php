@@ -1,4 +1,5 @@
 <?php
+// Проверяет запуск Laravel и успешный HTTP-ответ главной страницы.
 
 namespace Tests\Feature;
 

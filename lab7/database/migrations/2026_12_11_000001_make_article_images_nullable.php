@@ -1,4 +1,5 @@
 <?php
+// Разрешает сохранять новости с пустыми полями изображений.
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;

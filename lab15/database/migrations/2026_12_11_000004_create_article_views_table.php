@@ -1,4 +1,5 @@
 <?php
+// Создаёт таблицу для записи URL просмотренных статей и времени запроса.
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;

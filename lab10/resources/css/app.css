@@ -1,3 +1,4 @@
+/* Точка входа Tailwind CSS. Указывает шаблоны, из которых Vite собирает используемые классы. */
 @import 'tailwindcss';
 
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';

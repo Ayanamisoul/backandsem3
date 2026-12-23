@@ -1,4 +1,5 @@
 <?php
+// Обрабатывает веб-регистрацию, вход и выход. Общие с API правила ввода находятся в Form Request.
 
 namespace App\Http\Controllers;
 

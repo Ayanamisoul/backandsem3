@@ -1,4 +1,5 @@
 <?php
+// Подключает открытое чтение, формы входа и защищённые Sanctum операции записи и выход.
 
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\AuthController;

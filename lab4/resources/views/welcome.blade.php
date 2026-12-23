@@ -1,3 +1,4 @@
+{{-- Хранит стандартную приветственную страницу Laravel. Главная этой работы использует home.blade.php. --}}
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
     <head>

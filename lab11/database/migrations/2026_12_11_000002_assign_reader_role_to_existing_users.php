@@ -1,4 +1,5 @@
 <?php
+// Даёт роль читателя существующим пользователям, у которых ещё нет роли.
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Support\Facades\DB;

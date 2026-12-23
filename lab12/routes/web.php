@@ -1,4 +1,5 @@
 <?php
+// Подключает веб-маршруты статей, комментариев, модерации и открытия уведомлений.
 
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\AuthController;

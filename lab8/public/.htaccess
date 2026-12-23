@@ -1,3 +1,4 @@
+# Направляет запросы Apache к public/index.php, оставляя статические файлы доступными напрямую.
 <IfModule mod_rewrite.c>
     <IfModule mod_negotiation.c>
         Options -MultiViews -Indexes

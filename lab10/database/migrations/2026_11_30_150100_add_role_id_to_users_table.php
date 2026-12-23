@@ -1,4 +1,5 @@
 <?php
+// Добавляет к пользователю внешний ключ role_id, по которому модель загружает роль.
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;

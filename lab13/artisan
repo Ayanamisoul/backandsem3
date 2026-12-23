@@ -1,5 +1,6 @@
 #!/usr/bin/env php
 <?php
+// Вход для команд PHP. Загружает Composer, приложение Laravel и выполняет переданную консольную команду.
 
 use Illuminate\Foundation\Application;
 use Symfony\Component\Console\Input\ArgvInput;

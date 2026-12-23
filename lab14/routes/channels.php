@@ -1,4 +1,5 @@
 <?php
+// Проверяет доступ к личному каналу вещания по идентификатору пользователя.
 
 use Illuminate\Support\Facades\Broadcast;
 

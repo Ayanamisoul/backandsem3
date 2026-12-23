@@ -1,4 +1,5 @@
 <?php
+// Читает articles.json для главной страницы и выбирает запись по индексу для галереи.
 
 namespace App\Http\Controllers;
 

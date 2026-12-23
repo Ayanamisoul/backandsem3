@@ -1,4 +1,5 @@
 <?php
+// Связывает страницы, формы регистрации, галерею и карточки новостей с их обработчиками.
 
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\AuthController;

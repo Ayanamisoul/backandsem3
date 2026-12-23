@@ -1,4 +1,5 @@
 <?php
+// Задаёт подключения к базам и настройки Redis. Учебный проект запускается с SQLite.
 
 use Illuminate\Support\Str;
 

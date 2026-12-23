@@ -1,4 +1,5 @@
 <?php
+// Подключает веб, API, консольные команды и правила доступа к каналам вещания.
 
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;

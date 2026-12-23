@@ -1,4 +1,5 @@
 <?php
+// Собирает приложение и подключает веб-маршруты, API под префиксом /api и консольные команды.
 
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;

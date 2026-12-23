@@ -1,4 +1,5 @@
 <?php
+// Записывает URL только после успешного GET карточки статьи.
 
 namespace App\Http\Middleware;
 

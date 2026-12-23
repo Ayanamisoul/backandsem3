@@ -1,4 +1,5 @@
 <?php
+// Регистрирует REST API для регистрации, входа, выхода, текущего пользователя и CRUD статей.
 
 use App\Http\Controllers\Api\ArticleController;
 use App\Http\Controllers\Api\AuthController;

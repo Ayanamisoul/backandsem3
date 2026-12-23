@@ -1,4 +1,5 @@
 <?php
+// Создаёт таблицу ролей с уникальными именами.
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;

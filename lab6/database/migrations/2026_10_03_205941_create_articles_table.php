@@ -1,4 +1,5 @@
 <?php
+// Создаёт таблицу статей с заголовком, датой, путями изображений и двумя описаниями.
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;

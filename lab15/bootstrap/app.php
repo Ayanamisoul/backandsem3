@@ -1,4 +1,5 @@
 <?php
+// Подключает маршруты, запись просмотров и обработку ошибок API в формате JSON.
 
 use App\Http\Middleware\RecordArticleView;
 use Illuminate\Foundation\Application;

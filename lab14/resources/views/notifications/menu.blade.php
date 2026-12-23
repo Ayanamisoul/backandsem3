@@ -1,3 +1,4 @@
+{{-- Показывает непрочитанные уведомления и отправляет POST для открытия выбранного. --}}
 @php
     $notifications = auth()->user()->unreadNotifications()->get();
 @endphp

@@ -1,4 +1,5 @@
 <?php
+// Создаёт таблицу для персональных токенов Sanctum, в которой сохраняется хеш токена.
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;

@@ -1,3 +1,4 @@
+{{-- Показывает форму входа и ошибки. Передаёт email и пароль в обработчик POST /login. --}}
 @extends('layouts.main')
 
 @section('title', 'Вход')

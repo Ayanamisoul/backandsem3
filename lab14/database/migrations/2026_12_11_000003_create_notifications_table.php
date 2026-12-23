@@ -1,4 +1,5 @@
 <?php
+// Создаёт таблицу уведомлений с получателем, содержимым и временем прочтения read_at.
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;

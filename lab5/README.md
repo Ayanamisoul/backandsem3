@@ -1,3 +1,4 @@
+<!-- Описывает запуск ЛР5, пагинацию, формы и операции CRUD статей. -->
 # ЛР5 — Пагинация и CRUD новостей
 
 Blade. Route. Controller. Request. Validate. CSRF. Paginate. CRUD.

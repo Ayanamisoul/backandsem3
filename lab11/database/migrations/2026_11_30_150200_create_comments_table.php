@@ -1,4 +1,5 @@
 <?php
+// Создаёт таблицу комментариев с автором и статьёй. Внешние ключи поддерживают каскадное удаление.
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;

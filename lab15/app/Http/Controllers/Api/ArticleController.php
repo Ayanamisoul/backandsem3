@@ -1,4 +1,5 @@
 <?php
+// Возвращает JSON для списка, карточки и операций CRUD, используя общий кэш и сервис публикации.
 
 namespace App\Http\Controllers\Api;
 

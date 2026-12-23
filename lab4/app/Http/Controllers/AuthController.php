@@ -1,4 +1,5 @@
 <?php
+// Открывает форму регистрации, валидирует её поля и возвращает имя и email в JSON.
 
 namespace App\Http\Controllers;
 

@@ -1,3 +1,4 @@
+<!-- Объясняет настройку Pusher, сборку Vue и проверку баннера о новой статье. -->
 # ЛР11 — Онлайн-оповещение о новой статье (Pusher + Laravel Echo + Vue)
 
 Event. ShouldBroadcast. Pusher. Laravel Echo. Vue. Vite.

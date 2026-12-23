@@ -1,4 +1,5 @@
 <?php
+// Настраивает хранилище, срок действия и cookie веб-сессии.
 
 use Illuminate\Support\Str;
 

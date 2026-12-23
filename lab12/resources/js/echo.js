@@ -1,3 +1,4 @@
+// Создаёт клиент Laravel Echo для приёма событий Pusher по публичному ключу и кластеру.
 import Echo from 'laravel-echo';
 import Pusher from 'pusher-js';
 

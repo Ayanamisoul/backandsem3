@@ -1,4 +1,5 @@
 <?php
+// Вход для HTTP-запросов. Загружает Laravel, передаёт ему запрос и запускает формирование ответа.
 
 use Illuminate\Foundation\Application;
 use Illuminate\Http\Request;

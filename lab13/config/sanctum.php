@@ -1,4 +1,5 @@
 <?php
+// Задаёт настройки Sanctum, включая веб-guard, срок жизни токенов и домены клиентского приложения.
 
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\ValidateCsrfToken;

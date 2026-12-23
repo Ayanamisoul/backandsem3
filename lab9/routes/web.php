@@ -1,4 +1,5 @@
 <?php
+// Подключает чтение, вход, операции со статьями и авторскими комментариями и маршруты модерации.
 
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\AuthController;

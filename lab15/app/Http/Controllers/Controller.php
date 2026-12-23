@@ -1,4 +1,5 @@
 <?php
+// Базовый контроллер с методом authorize() для проверок действий через политики.
 
 namespace App\Http\Controllers;
 

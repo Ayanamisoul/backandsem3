@@ -1,4 +1,5 @@
 <?php
+// Регистрирует команды inspire и key:ensure. Вторая создаёт ключ только при первом запуске.
 
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;

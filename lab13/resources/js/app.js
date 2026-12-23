@@ -1,3 +1,4 @@
+// Запускает браузерные зависимости, подключает Echo и монтирует Vue-баннер в контейнере #app.
 import './bootstrap';
 
 import { createApp } from 'vue';

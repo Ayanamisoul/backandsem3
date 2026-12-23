@@ -1,4 +1,5 @@
 <?php
+// Подключает маршруты и регистрирует псевдоним article.view для записи просмотров.
 
 use App\Http\Middleware\RecordArticleView;
 use Illuminate\Foundation\Application;

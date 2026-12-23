@@ -1,4 +1,5 @@
 <?php
+// Проверяет email и пароль перед входом через веб-форму или API.
 
 namespace App\Http\Requests;
 
