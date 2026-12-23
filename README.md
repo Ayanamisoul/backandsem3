@@ -41,10 +41,12 @@
 cd labN
 composer install
 php -r "file_exists('.env') || copy('.env.example', '.env');"
-php artisan key:generate
+php artisan key:ensure
 php -r "file_exists('database/database.sqlite') || touch('database/database.sqlite');"
 php artisan migrate --seed
 ```
+
+`key:ensure` создаёт ключ при первом запуске. При переносе базы вместе с `.env` повторная настройка сохраняет этот ключ и возможность прочитать уже сохранённые сессии.
 
 В ЛР11–15 соберите фронтенд перед запуском:
 
