@@ -24,3 +24,8 @@ Thumbs.db
 
 # Composer
 composer.phar
+
+# Python
+__pycache__/
+.pytest_cache/
+.venv/

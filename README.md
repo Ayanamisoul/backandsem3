@@ -37,6 +37,15 @@
 
 Каждое задание запускается из своей папки. В её README есть порядок показа кода и фразы для защиты.
 
+## Домашние задания по Python
+
+| Папка на GitHub | Условие Moodle | Архив для сдачи |
+|---|---|---|
+| [python-hw1 — ДЗ1](python-hw1/) | [20 задач и тесты](https://online.mospolytech.ru/mod/page/view.php?id=578851) | [python-dz1.zip](python-hw1/python-dz1.zip) |
+| [python-hw2 — ДЗ2](python-hw2/) | [17 задач и тесты](https://online.mospolytech.ru/mod/page/view.php?id=578852) | [python-dz2.zip](python-hw2/python-dz2.zip) |
+
+В README каждой папки есть команды запуска, порядок показа кода и фразы для защиты.
+
 ## Запуск из свежего клона
 
 Нужны PHP 8.2 или новее с расширением PDO SQLite и Composer с поддержкой ZIP (расширение PHP или утилита unzip/7z). Для ЛР11–15 также нужен Node.js 20.19+ или 22.12+ с npm.
