@@ -1,3 +1,6 @@
+# Проверяет функции ДЗ2 напрямую и дополняет их тестами консольных команд.
+# Временные файлы и подмену таймера подготавливает pytest.
+
 import datetime
 import math
 import random
@@ -8,6 +11,7 @@ from pathlib import Path
 
 import pytest
 
+# Основные функции импортируем и вызываем напрямую, как требуется в ДЗ2.
 import log_decorator
 from average_scores import compute_average_scores
 from circle_square_mk import circle_square_mk
@@ -31,6 +35,7 @@ from sum_and_sub import sum_and_sub
 ROOT = Path(__file__).resolve().parent
 
 
+# Отдельный помощник проверяет программы с аргументами запуска и стандартным вводом.
 def run_cli(filename, *args, input_text=None, cwd=ROOT):
     result = subprocess.run(
         [sys.executable, "-X", "utf8", str(ROOT / filename), *map(str, args)],
@@ -44,12 +49,14 @@ def run_cli(filename, *args, input_text=None, cwd=ROOT):
     return result.stdout.strip()
 
 
+# Один и тот же набор ожидаемых результатов используется для двух реализаций факториала.
 @pytest.mark.parametrize("factorial", [fact_rec, fact_it])
 @pytest.mark.parametrize("number, expected", [(0, 1), (1, 1), (2, 2), (5, 120), (10, 3628800), (20, 2432902008176640000)])
 def test_factorials(factorial, number, expected):
     assert factorial(number) == expected
 
 
+# На верхней границе сравниваем результаты двух реализаций.
 def test_factorials_at_upper_input_limit():
     assert fact_rec(100_000) == fact_it(100_000)
 
@@ -83,6 +90,7 @@ def test_process_list_variants(values, expected):
     assert list(process_list_gen(values)) == expected
 
 
+# Проверяем, что генератор читает исходный итератор только по мере запроса значений.
 def test_process_list_generator_is_lazy():
     inputs = iter([1, 2, 3])
     output = process_list_gen(inputs)
@@ -107,6 +115,7 @@ def test_sum_arguments(arguments, expected):
     assert sum_argv(arguments) == expected
 
 
+# Проверяем передачу чисел именно в argv при запуске скрипта.
 def test_sum_cli_uses_command_line_arguments():
     assert run_cli("my_sum_argv.py", "1", "2", "3", "4", "5") == "15"
 
@@ -117,6 +126,7 @@ def test_sum_cli_uses_command_line_arguments():
     (["b", "a"], [], ["a", "b"]),
     ([], ["nested"], []),
 ])
+# tmp_path позволяет создавать тестовые файлы и каталоги отдельно от проекта.
 def test_sort_files_by_extension(tmp_path, files, subdirs, expected):
     for name in files:
         (tmp_path / name).touch()
@@ -156,6 +166,7 @@ def test_file_search_prefers_top_level_file(tmp_path):
     assert file_search("example.txt", tmp_path) == ["корень"]
 
 
+# Запускаем копию скрипта из другой рабочей папки, чтобы проверить, откуда начинается поиск.
 def test_file_search_cli_starts_relative_to_its_script(tmp_path):
     script_folder = tmp_path / "source"
     script_folder.mkdir()
@@ -179,6 +190,7 @@ def test_file_search_cli_prints_message_if_missing():
     ("name@example.r1", False), ("name@@host.ru", False), ("x@.ru", False),
     ("x@y.ru\n", False),
 ])
+# Набор включает допустимые символы, лишние части адреса и пограничную длину расширения.
 def test_email_predicate(email, expected):
     assert fun(email) is expected
 
@@ -221,6 +233,7 @@ def test_average_scores(scores, expected):
     assert compute_average_scores(scores) == pytest.approx(expected)
 
 
+# Проверяем пример Moodle, где число студентов отличается от числа предметов.
 def test_average_scores_cli_uses_one_decimal_place():
     data = "5 3\n89 90 78 93 80\n90 91 85 88 86\n91 92 83 89 90.5\n"
     assert run_cli("average_scores.py", input_text=data) == "90.0\n91.0\n82.0\n90.0\n85.5"
@@ -234,6 +247,7 @@ def test_plane_angle(last, expected):
     assert plane_angle(Point(0, 0, 0), Point(1, 0, 0), Point(1, 1, 0), Point(*last)) == pytest.approx(expected)
 
 
+# Точки на одной прямой дают вырожденный случай и ожидаемую ошибку.
 def test_plane_requires_non_collinear_points():
     with pytest.raises(ValueError):
         plane_angle(Point(0, 0, 0), Point(1, 0, 0), Point(2, 0, 0), Point(2, 1, 0))
@@ -256,6 +270,7 @@ def test_phone_sorts_normalized_numbers():
     ]
 
 
+# Проверяем числовой порядок и сохранение порядка людей одинакового возраста.
 def test_people_sort_orders_by_numerical_age_and_is_stable():
     people = [("Z", "First", "12", "M"), ("Anna", "Second", "9", "F"), ("A", "Third", "12", "M")]
     assert name_format(people) == ["Ms. Anna Second", "Mr. Z First", "Mr. A Third"]
@@ -296,12 +311,14 @@ def test_complex_zero_denominator():
 
 
 @pytest.mark.parametrize("radius, samples, seed", [(1, 4000, 3), (2, 6000, 11), (0.25, 10000, 23)])
+# Фиксируем начальное значение генератора и сравниваем оценку с πr² с относительным допуском.
 def test_circle_area_is_close_to_formula(radius, samples, seed):
     state = random.getstate()
     try:
         random.seed(seed)
         estimate = circle_square_mk(radius, samples)
     finally:
+        # Возвращаем состояние генератора после проверки, чтобы не влиять на другие тесты.
         random.setstate(state)
     assert estimate == pytest.approx(math.pi * radius**2, rel=0.06)
 
@@ -319,6 +336,7 @@ def test_circle_rejects_bad_inputs(radius, samples):
 def test_logger_records_arguments_result_timestamps_and_seconds(tmp_path, monkeypatch):
     destination = tmp_path / "calls.log"
     ticks = iter([2.0, 2.25])
+    # Подменяем таймер предсказуемыми значениями и проверяем длительность без ожидания.
     monkeypatch.setattr(log_decorator, "perf_counter", lambda: next(ticks))
 
     @function_logger(destination)
@@ -335,6 +353,7 @@ def test_logger_records_arguments_result_timestamps_and_seconds(tmp_path, monkey
     assert elapsed == "0.250000"
 
 
+# Проверяем, что старая запись сохраняется, а каждый вызов добавляет новую.
 def test_logger_appends_and_records_none(tmp_path):
     destination = tmp_path / "calls.log"
     destination.write_text("existing\n", encoding="utf-8")

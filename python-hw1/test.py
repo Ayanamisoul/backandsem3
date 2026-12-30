@@ -1,29 +1,38 @@
+# Запускает программы ДЗ1 с подготовленным вводом и проверяет их вывод.
+# Параметризация pytest создаёт отдельную проверку для каждого варианта входа.
+
 import subprocess
 import sys
 from pathlib import Path
 
 import pytest
 
+# Используем тот же Python, которым запущены тесты.
 INTERPRETER = sys.executable
+# Из этой папки скрипты находят example.txt и products.csv даже при запуске тестов снаружи.
 ROOT = Path(__file__).resolve().parent
 
 def run_script(filename, input_data=None):
+    # В дочерний процесс передаём строки штатного ввода и перехватываем ответ.
     proc = subprocess.run(
         [INTERPRETER, "-X", "utf8", filename],
         cwd=ROOT,
         input='\n'.join(input_data if input_data else []),
         capture_output=True,
         text=True,
+        # Исключение в скрипте провалит тест, а тайм-аут остановит зависший процесс.
         check=True,
         encoding="utf-8",
         timeout=10,
     )
+    # Убираем крайние пробельные символы. Переносы внутри ответа остаются для сравнения.
     return proc.stdout.strip()
 
 # 1) hello.py
 def test_hello():
     assert run_script('hello.py') == 'Hello, World!'
 
+# Проверяем обе ветви по чётности и границы диапазонов для чётных чисел.
 # 2) python_if_else.py
 @pytest.mark.parametrize("n, expected", [
     ('1', 'Weird'),
@@ -49,6 +58,7 @@ def test_python_if_else(n, expected):
 def test_arithmetic_operators(input_data, expected):
     assert run_script('arithmetic_operators.py', input_data) == '\n'.join(expected)
 
+# Отдельный вариант проверяет обработку деления на ноль.
 # 4) division.py
 @pytest.mark.parametrize("input_data, expected", [
     (['3', '5'], '0\n0.6'),
@@ -77,6 +87,7 @@ def test_loops(n, expected):
 def test_print_function(n, expected):
     assert run_script('print_function.py', [n]) == expected
 
+# Повтор максимального балла не должен изменить второе место.
 # 7) second_score.py
 @pytest.mark.parametrize("n, scores, expected", [
     ('5', '2 3 6 6 5', '5'),
@@ -86,6 +97,7 @@ def test_print_function(n, expected):
 def test_second_score(n, scores, expected):
     assert run_script('second_score.py', [n, scores]) == expected
 
+# При одинаковой оценке ожидаем вывод имён в алфавитном порядке.
 # 8) nested_list.py
 @pytest.mark.parametrize("input_lines, expected", [
     (['5', 'Гарри', '37.21', 'Берри', '37.21', 'Тина', '37.2', 'Акрити', '41', 'Харш', '39'], 'Берри\nГарри'),
@@ -146,6 +158,7 @@ def test_price_sum():
 def test_anagram(s1, s2, expected):
     assert run_script('anagram.py', [s1, s2]) == expected
 
+# Проверяем обычное попадание, перекрытие интервалов и момент входа.
 # 15) metro.py
 @pytest.mark.parametrize("input_lines, expected", [
     (['3', '1 10', '5 15', '8 12', '9'], '3'),
@@ -164,6 +177,7 @@ def test_metro(input_lines, expected):
 def test_minion_game(s, expected):
     assert run_script('minion_game.py', [s]) == expected
 
+# Проверяем границы правила для годов, кратных 100 и 400.
 # 17) is_leap.py
 @pytest.mark.parametrize("year, expected", [
     ('2000', 'True'),
@@ -199,12 +213,14 @@ def test_pirate_ship(input_lines, expected):
 def test_matrix_mult(input_lines, expected):
     assert run_script('matrix_mult.py', input_lines) == expected
 
+# Отдельно проверяем вычисление матриц через прямой вызов функции.
 def test_matrix_mult_function():
     from matrix_mult import matrix_mult
 
     assert matrix_mult([[2, -1], [0, 3]], [[1, 4], [2, -2]]) == [[0, 10], [6, -6]]
 
 
+# Эти случаи проверяют, что порядок печати зависит от стоимости загруженной части.
 def test_pirate_ship_sorts_output_by_loaded_value():
     assert run_script('pirate_ship.py', ['6 2', 'a 1 10', 'b 5 40']) == 'b 5 40\na 1 10'
 
